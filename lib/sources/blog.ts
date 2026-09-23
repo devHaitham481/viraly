@@ -7,6 +7,7 @@
  */
 
 import type { Event } from "../schema.ts";
+import { clip } from "../text.ts";
 import type { Ctx } from "../fetcher.ts";
 import type { Source, SourceResult } from "./registry.ts";
 
@@ -60,9 +61,9 @@ export function publishedDate(html: string, url: string): string | null {
 /** Turn a slug into something readable when the page gives us no title. */
 function titleOf(html: string, url: string): string {
   const t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1]?.trim();
-  if (t && t.length > 3) return t.replace(/\s+/g, " ").slice(0, 90);
+  if (t && t.length > 3) return clip(t.replace(/\s+/g, " "), 90);
   const slug = url.replace(/\/+$/, "").split("/").pop() ?? url;
-  return slug.replace(/[-_]/g, " ").slice(0, 90);
+  return clip(slug.replace(/[-_]/g, " "), 90);
 }
 
 export const blog: Source = {

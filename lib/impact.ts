@@ -56,6 +56,34 @@ const CLUSTER_DAYS = 14;
 const toTime = (d: string) => Date.parse(`${d}T00:00:00Z`);
 const days = (a: string, b: string) => (toTime(b) - toTime(a)) / 86_400_000;
 
+/** Whole days between two ISO dates. The timeline draws elapsed time with it. */
+export const daysBetween = (a: string, b: string) => Math.round(days(a, b));
+
+/**
+ * Below this, a gap between steps is just the ordinary spacing between two things a team did.
+ *
+ * Above it, the silence is itself the finding. Archived captures land roughly every two months, so
+ * the threshold sits a little wider than the sampling interval — otherwise every normal stretch of
+ * timeline grows a marker and the real quiet periods stop standing out. Same reasoning as
+ * `CLUSTER_DAYS`, at the other end of the scale.
+ */
+export const GAP_DAYS = 75;
+
+/**
+ * How to label a stretch of timeline with nothing on it.
+ *
+ * "Nothing recorded", never "nothing happened". A gap may be a quiet period or it may be a hole in
+ * what the archive kept, and only the coverage report can tell them apart — so the timeline must
+ * not quietly assert the first. Returns `null` when the gap is unremarkable.
+ */
+export function gapLabel(gapDays: number): string | null {
+  if (gapDays < GAP_DAYS) return null;
+  const months = Math.round(gapDays / 30.44);
+  const span =
+    months >= 24 ? `${Math.round(months / 12)} years` : months === 1 ? "1 month" : `${months} months`;
+  return `${span} \u2014 nothing recorded`;
+}
+
 interface Reading {
   date: string;
   value: number;

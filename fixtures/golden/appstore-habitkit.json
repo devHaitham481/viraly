@@ -163,7 +163,7 @@
       "date": "2024-08-16",
       "kind": "product_change",
       "date_exact": true,
-      "title": "Version 1.9.0: This release fixes a bug which caused the Month view to ignore the"
+      "title": "Version 1.9.0: This release fixes a bug which caused the Month view to ignore the \"Week starts on Sunday\"…"
     },
     {
       "source": "appstore",

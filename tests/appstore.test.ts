@@ -312,3 +312,27 @@ describe("ASO fields", () => {
     assert.equal(extractLanguages("<p>no information list here</p>"), null);
   });
 });
+
+describe("release notes are not cut at their first quotation mark", () => {
+  test("a quoted phrase inside a note survives extraction", async () => {
+    // The blob has \" collapsed to " before matching, so the note's own quotes looked like the one
+    // closing the JSON string. Every note silently ended at its first quote: HabitKit 1.9.0 read
+    // "…caused the Month view to ignore the" and stopped, mid-sentence, for months.
+    const { events } = await appstore.collect(habitkit, await offlineCtx());
+    const note = events.find((e) => e.title.startsWith("Version 1.9.0"));
+    assert.ok(note, "1.9.0 should be in the version history");
+    assert.match(note.title, /Week starts on Sunday/);
+  });
+
+  test("no release note ends mid-word without saying so", async () => {
+    // Anything shortened must carry the ellipsis; anything else must be a whole sentence.
+    const { events } = await appstore.collect(habitkit, await offlineCtx());
+    for (const e of events.filter((x) => /^Version [\d.]+: /.test(x.title))) {
+      const note = e.title.replace(/^Version [\d.]+: /, "");
+      assert.ok(
+        /[.!?"”…)]$/.test(note),
+        `"${e.title}" ends mid-sentence with no marker`,
+      );
+    }
+  });
+});

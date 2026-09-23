@@ -16,8 +16,12 @@
  */
 
 import type { Event } from "../schema.ts";
+import { clip } from "../text.ts";
 import type { Ctx } from "../fetcher.ts";
 import type { Source, SourceResult } from "./registry.ts";
+
+/** A tagline longer than this is landing copy, not a positioning statement. */
+const HEADLINE_MAX = 80;
 
 const CDX = "http://web.archive.org/cdx/search/cdx";
 
@@ -200,7 +204,7 @@ export function headline(s: Positioning, domain: string): string {
   const brand = brandOf(domain);
 
   const titleRest = s.title.split(/[\s\u00B7|\u2013\u2014-]+/).filter((w) => !isBrandish(w, brand));
-  if (titleRest.length >= 3) return s.title.slice(0, 80).trim();
+  if (titleRest.length >= 3) return clip(s.title, HEADLINE_MAX);
 
   // Otherwise the title is just branding. Drop it from the front of the copy if it is repeated
   // there, then peel off any remaining brand and nav words.
@@ -215,7 +219,7 @@ export function headline(s: Positioning, domain: string): string {
   while (i < words.length && i < 6 && isBrandish(words[i], brand)) i++;
 
   const rest = words.slice(i).join(" ").trim();
-  return (rest.length > 8 ? rest : hero).slice(0, 80).trim();
+  return clip(rest.length > 8 ? rest : hero, HEADLINE_MAX);
 }
 
 function makeEvent(s: Positioning, domain: string, title: string): Event {

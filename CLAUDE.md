@@ -44,6 +44,7 @@ lib/queue/        global per-host token bucket
 lib/sources/      registry.ts declares the Source shape; one file per source
 worker/           generic — reads the registry, knows nothing about any source
 lib/demo.ts       the landing page's worked example, from fixtures/golden/demo-habitkit.json
+lib/text.ts       clip/unwrap — one shortening rule for every source's titles
 components/       CandidateList (disambiguation), Timeline, CoverageReport
   Crawler.tsx     the only client component — search, poll, render a live result
 ```
@@ -92,6 +93,16 @@ not a rewrite.
 - **Crawls are cached in Postgres** (`http_cache`). A re-crawl is ~2s instead of ~2min. Dated Wayback
   captures are cached forever because they are immutable; indexes and live lookups have short TTLs.
   To force a refetch, delete the rows: `delete from http_cache where url like '%...%'`.
+- **Never shorten a title with `slice`.** Use `clip()` from `lib/text.ts`: it cuts on a word
+  boundary and marks the cut. Three sources each had their own offset and none marked it, and the
+  timeline wraps titles in quotation marks, so the result read as a rendering bug — `“…and streaks
+  Build new h”`.
+- **Unescape AFTER parsing a JSON string value, never before.** `extractVersions` collapsed `\"` to
+  `"` and then matched `"releaseNotes":"..."`, so every note silently ended at its first quotation
+  mark. 162 notes in the corpus were cut this way. The value is now bounded by the next key or the
+  end of the object, with the old pattern as a fallback.
+- **`gapLabel` says "nothing recorded", never "nothing happened".** A gap may be a quiet period or a
+  hole in what the archive kept, and only the coverage report can tell them apart.
 - **The landing page ships a recorded crawl**, not a live one — `lib/demo.ts` statically imports
   `fixtures/golden/demo-habitkit.json` so `/` prerenders with no database, worker or network. Add a
   source and the page keeps describing the old product until you run `npm run golden`;

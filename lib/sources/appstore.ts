@@ -15,6 +15,7 @@
  */
 
 import type { Event, Metric } from "../schema.ts";
+import { clip, unwrap } from "../text.ts";
 import type { Ctx } from "../fetcher.ts";
 import type { Source, SourceResult } from "./registry.ts";
 import { scopedValue } from "./scope.ts";
@@ -256,8 +257,7 @@ const GENERIC_NOTES =
 /** The first sentence of a changelog entry — enough to say what shipped, not a reproduction of it. */
 export function summarizeNotes(raw: string | undefined): string | undefined {
   if (!raw) return undefined;
-  const first = raw
-    .replace(/\\+n/g, "\n")
+  const first = unwrap(raw.replace(/\\+n/g, "\n").replace(/\\+"/g, '"'))
     .split(/\n|(?<=[.!?])\s+/)
     // Strip list bullets and any trailing escape artefact the blob leaked.
     .map((s) => s.replace(/^[-•*\s]+/, "").replace(/\\+$/, "").trim())
@@ -265,8 +265,11 @@ export function summarizeNotes(raw: string | undefined): string | undefined {
   if (!first || GENERIC_NOTES.test(first)) return undefined;
   // Anything that is only boilerplate with a word in front is still boilerplate.
   if (/^[\w\s]{0,20}(bug ?fixes|performance optimi[sz]ations?)\.?$/i.test(first)) return undefined;
-  return first.length > 96 ? `${first.slice(0, 93)}…` : first;
+  return clip(first, 96);
 }
+
+/** The closing quote of a release note is the one followed by the next key or the object's end. */
+const NOTES_BOUNDED = /"releaseNotes":"([\s\S]*?)"(?=\s*,\s*"[a-zA-Z_]\w*"\s*:|\s*\})/;
 
 export function extractVersions(html: string, iosId: string): VersionRelease[] {
   // Unescape once, as `extractOffers` does. The blob is attribute-escaped inside a script tag, so
@@ -302,7 +305,15 @@ export function extractVersions(html: string, iosId: string): VersionRelease[] {
       const window = region.slice(m.index!, m.index! + 1_400);
       const date = /"releaseDate":"(\d{4}-\d{2}-\d{2})"/.exec(window)?.[1];
       if (!date) continue;
-      const notes = summarizeNotes(/"releaseNotes":"((?:[^"\\]|\\.)*)"/.exec(window)?.[1]);
+      // `text` has already had \" collapsed to ", so a quotation mark inside a note is
+      // indistinguishable from the one that closes it — which silently cut every note at its first
+      // quote: "…caused the Month view to ignore the" instead of the whole sentence. Bound the
+      // value at a real JSON boundary (the next key, or the end of the object) and keep the old
+      // pattern as a fallback, because 41 of 3,041 notes in the corpus end in a shape the bounded
+      // form does not match, and losing one is worse than shortening one.
+      const rawNotes =
+        NOTES_BOUNDED.exec(window)?.[1] ?? /"releaseNotes":"((?:[^"\\]|\\.)*)"/.exec(window)?.[1];
+      const notes = summarizeNotes(rawNotes);
 
       const prior = found.get(version);
       // Later captures repeat the same history; the earliest date seen wins.
@@ -410,7 +421,7 @@ export function deriveEvents(snaps: StoreSnapshot[], developer: string | null): 
       if (s.languages && prev.languages && s.languages !== prev.languages) {
         events.push({
           ...base(s), date: s.date, kind: "product_change", date_exact: false,
-          title: `Languages changed to: ${s.languages.slice(0, 70)}`,
+          title: `Languages changed to: ${clip(s.languages, 70)}`,
         });
       }
       if (s.description && prev.description && s.description !== prev.description) {

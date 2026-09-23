@@ -1,4 +1,5 @@
-import type { Step, Verdict } from "@/lib/impact";
+import { Fragment } from "react";
+import { daysBetween, gapLabel, type Impact, type Step, type Verdict } from "@/lib/impact";
 import type { Event } from "@/lib/schema";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -8,39 +9,58 @@ function shortDate(iso: string) {
   return { day: `${Number(d)} ${MONTHS[Number(m) - 1]}`, year: y };
 }
 
-const VERDICT: Record<Verdict, { label: string; tone: string; dot: string }> = {
-  accelerated: { label: "Growth picked up", tone: "text-emerald-700", dot: "bg-emerald-600" },
-  slowed: { label: "Growth slowed", tone: "text-[var(--color-accent)]", dot: "bg-[var(--color-accent)]" },
-  steady: { label: "No change in growth", tone: "text-[var(--color-muted)]", dot: "bg-[var(--color-line)]" },
-  unknown: { label: "", tone: "", dot: "" },
+const VERDICT: Record<Exclude<Verdict, "unknown">, { label: string; arrow: string; cls: string }> = {
+  accelerated: {
+    label: "Growth picked up",
+    arrow: "↑",
+    cls: "border-emerald-600/25 bg-emerald-600/8 text-emerald-800",
+  },
+  slowed: {
+    label: "Growth slowed",
+    arrow: "↓",
+    cls: "border-[var(--color-accent)]/30 bg-[var(--color-accent)]/8 text-[var(--color-accent)]",
+  },
+  steady: {
+    label: "Held steady",
+    arrow: "→",
+    cls: "border-[var(--color-line)] bg-[var(--surface)] text-[var(--color-muted)]",
+  },
 };
 
-/** Sources whose events are things the product did, rather than things done to it. */
 const rate = (v: number | null) => (v === null ? "—" : `${Math.round(v)}/mo`);
+
+/** A step is "theirs" when the product's own side did any part of it. */
+const isTheirMove = (step: Step) => step.events.some((e) => e.by_founder);
+const isLaunch = (step: Step) => step.events.some((e) => e.kind === "launch");
 
 function Action({ event }: { event: Event }) {
   return (
-    <li className="flex gap-2.5">
-      <span
-        className={`mt-[7px] size-1.5 shrink-0 rounded-full ${
-          event.by_founder ? "bg-[var(--color-accent)]" : "bg-[var(--color-line)]"
-        }`}
-        title={event.by_founder ? "their own move" : "someone else"}
-      />
-      <div className="min-w-0">
-        <a
-          href={event.url}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-[var(--color-ink)]"
-        >
-          {event.title}
-        </a>
-        <div className="text-xs text-[var(--color-muted)]">
-          {event.kind.replace(/_/g, " ")} · {event.source}
-          {event.by && <> · {event.by}</>}
-          {event.number !== null && <> · {event.number.toLocaleString("en-US")}</>}
-        </div>
+    <li>
+      <a
+        href={event.url}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="font-medium decoration-[var(--color-line)] underline-offset-4 hover:underline hover:decoration-[var(--color-ink)]"
+      >
+        {event.title}
+      </a>
+      <div className="mt-0.5 text-xs text-[var(--color-muted)]">
+        {event.kind.replace(/_/g, " ")}
+        <span className="mx-1.5 opacity-40">·</span>
+        <span className="font-mono">{event.source}</span>
+        {/* Named only when someone outside the product did it — "they shipped v1.2" needs no byline. */}
+        {event.by && !event.by_founder && (
+          <>
+            <span className="mx-1.5 opacity-40">·</span>
+            {event.by}
+          </>
+        )}
+        {event.number !== null && (
+          <>
+            <span className="mx-1.5 opacity-40">·</span>
+            {event.number.toLocaleString("en-US")}
+          </>
+        )}
       </div>
     </li>
   );
@@ -49,48 +69,86 @@ function Action({ event }: { event: Event }) {
 /**
  * The effect column.
  *
- * It never goes blank. Where a change is measurable it says so; where it is not — the common case,
- * because archived captures land roughly every two months — it still states *where they were*, which
- * is the context that makes a step legible. An empty cell would read as "nothing happened".
+ * It never goes blank. Where a change is measurable it says so loudly; where it is not — the common
+ * case, because archived captures land roughly every two months — it still states *where they were*,
+ * which is the context that makes a step legible. An empty cell would read as "nothing happened".
+ *
+ * The weighting is the honest one: a measured verdict is a badge, an unmeasurable one is a whisper.
+ * The previous version gave "effect not measurable" the same visual weight as a real finding, and
+ * repeated down twenty rows it became the loudest thing in the timeline.
  */
-function Effect({ step }: { step: Step }) {
-  const { impact } = step;
-  const v = VERDICT[impact.verdict];
+function Effect({ impact }: { impact: Impact }) {
+  const v = impact.verdict === "unknown" ? null : VERDICT[impact.verdict];
 
   return (
-    <div className="md:text-right">
+    <div className="mt-2 flex items-baseline gap-x-3 gap-y-1 md:mt-0 md:flex-col md:items-end md:text-right">
       {impact.ratings_at !== null && (
-        <div className="tabular-nums">
+        <div className="shrink-0 tabular-nums">
           <span className="text-lg font-medium">{impact.ratings_at.toLocaleString("en-US")}</span>
-          <span className="ml-1 text-xs text-[var(--color-muted)]">ratings</span>
+          <span className="ml-1 text-xs text-[var(--color-muted)]">
+            rating{impact.ratings_at === 1 ? "" : "s"}
+          </span>
         </div>
       )}
 
-      {impact.verdict !== "unknown" ? (
-        <div className={`mt-1 text-sm ${v.tone}`}>
-          <span className="inline-flex items-center gap-1.5 md:flex-row-reverse">
-            <span className={`size-1.5 rounded-full ${v.dot}`} />
+      {v ? (
+        <div className="md:mt-1.5">
+          <span
+            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${v.cls}`}
+          >
+            <span aria-hidden>{v.arrow}</span>
             {v.label}
           </span>
-          <div className="text-xs tabular-nums text-[var(--color-muted)]">
+          <div className="mt-1 text-xs tabular-nums text-[var(--color-muted)]">
             {rate(impact.velocity_before)} → {rate(impact.velocity_after)}
           </div>
         </div>
       ) : (
-        <div className="mt-1 text-xs text-[var(--color-muted)]">
-          {impact.reason === "no growth data" ? "no growth data" : "effect not measurable"}
+        <div className="text-xs text-[var(--color-muted)]/60 md:mt-1.5">
+          {impact.reason === "no growth data" ? "no growth data" : "not measurable"}
         </div>
       )}
     </div>
   );
 }
 
+/** The node on the spine. Filled when the product's own side did it, hollow when someone else did. */
+function Node({ step }: { step: Step }) {
+  if (isLaunch(step)) {
+    return (
+      <span
+        aria-hidden
+        className="absolute left-[calc(var(--rail)-5px)] top-[1.3rem] size-2.5 rounded-full bg-[var(--color-accent)] ring-4 ring-[var(--color-accent)]/15"
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden
+      className={`absolute left-[calc(var(--rail)-3.5px)] top-[1.45rem] size-[7px] rounded-full ring-4 ring-[var(--surface)] ${
+        isTheirMove(step)
+          ? "bg-[var(--color-ink)]"
+          : "border border-[var(--color-muted)] bg-[var(--surface)]"
+      }`}
+    />
+  );
+}
+
+/** Shared by every row, so the spine lines up through dates, gaps and year markers alike. */
+const RAIL = "[--rail:4.5rem] md:[--rail:5.5rem]";
+const COLS = `grid ${RAIL} grid-cols-[var(--rail)_1fr] gap-x-4 md:grid-cols-[var(--rail)_1fr_9.5rem] md:gap-x-6`;
+
 /**
- * A chronological two-column timeline: what they did, and what it did to growth.
+ * A chronological timeline: what they did, and what it did to growth.
  *
  * Events are grouped into steps first (`buildSteps`). Two events three days apart share an identical
  * before/after window, so listing them separately shows one measurement twice and reads as two
  * independent confirmations.
+ *
+ * **Elapsed time is drawn, not just dated.** The previous version spaced every row equally, so
+ * HabitKit's 468-day silence between registering the domain and shipping the app looked exactly
+ * like a three-day gap — which erased the single most important fact about how it grew. Long gaps
+ * now break the spine and say how long they ran.
  */
 export function Timeline({ steps }: { steps: Step[] }) {
   if (steps.length === 0) {
@@ -106,10 +164,12 @@ export function Timeline({ steps }: { steps: Step[] }) {
 
   return (
     <div className="mt-4">
-      <div className="hidden border-b border-[var(--color-line)] pb-2 text-xs uppercase tracking-wide text-[var(--color-muted)] md:grid md:grid-cols-[5.5rem_1fr_11rem] md:gap-6">
-        <span>When</span>
+      <div
+        className={`hidden pb-2 text-xs uppercase tracking-wide text-[var(--color-muted)] ${RAIL} md:grid md:grid-cols-[var(--rail)_1fr_9.5rem] md:gap-x-6`}
+      >
+        <span className="text-right">When</span>
         <span>What they did</span>
-        <span className="text-right">What it did to growth</span>
+        <span className="text-right">Effect on growth</span>
       </div>
 
       <ol>
@@ -117,36 +177,71 @@ export function Timeline({ steps }: { steps: Step[] }) {
           const { day, year } = shortDate(step.date);
           const newYear = year !== lastYear;
           lastYear = year;
+          const gap = i > 0 ? gapLabel(daysBetween(steps[i - 1].date, step.date)) : null;
 
           return (
-            <li key={`${step.date}-${i}`}>
-              {newYear && (
-                <div className="sticky top-0 z-10 -mx-2 bg-[var(--surface)]/95 px-2 pb-1 pt-4 text-sm font-medium backdrop-blur">
-                  {year}
-                </div>
+            <Fragment key={`${step.date}-${i}`}>
+              {/* The spine keeps running through a gap, dashed — the period is unobserved, not absent. */}
+              {gap && (
+                <li className={`relative ${COLS}`}>
+                  <span className="absolute left-[calc(var(--rail)-1px)] top-0 h-full border-l border-dashed border-[var(--color-line)]" />
+                  <span />
+                  <span className="py-3 text-xs italic text-[var(--color-muted)]">{gap}</span>
+                </li>
               )}
 
-              <div className="grid gap-1.5 border-b border-[var(--color-line)] py-4 md:grid-cols-[5.5rem_1fr_11rem] md:gap-6">
+              {newYear && (
+                <li className={`sticky top-0 z-10 ${COLS} bg-[var(--surface)]/95 backdrop-blur`}>
+                  <span className="absolute left-[calc(var(--rail)-0.5px)] top-0 h-full w-px bg-[var(--color-line)]" />
+                  <span className="pr-3.5 py-2 text-right text-sm font-semibold tabular-nums">{year}</span>
+                  <span />
+                </li>
+              )}
+
+              <li
+                className={`relative ${COLS} py-4 after:absolute after:bottom-0 after:left-[calc(var(--rail)+1rem)] after:right-0 after:h-px after:bg-[var(--color-line)] last:after:hidden`}
+              >
+                <span
+                  aria-hidden
+                  className="absolute left-[calc(var(--rail)-0.5px)] top-0 h-full w-px bg-[var(--color-line)]"
+                />
+                <Node step={step} />
+
                 <div
-                  className="shrink-0 text-sm tabular-nums text-[var(--color-muted)]"
+                  className="whitespace-nowrap pr-3.5 pt-0.5 text-right text-xs tabular-nums text-[var(--color-muted)] md:text-sm"
                   title={step.approximate ? "approximate — inferred, not stated" : "exact date"}
                 >
-                  {step.approximate && <span aria-hidden>~</span>}
+                  {step.approximate && <span aria-hidden className="mr-0.5 opacity-60">~</span>}
                   {day}
                 </div>
 
-                <ul className="space-y-2 text-sm">
+                <ul className="space-y-3 text-sm">
                   {step.events.map((e, n) => (
                     <Action key={n} event={e} />
                   ))}
                 </ul>
 
-                <Effect step={step} />
-              </div>
-            </li>
+                <div className="col-start-2 md:col-start-3 md:row-start-1">
+                  <Effect impact={step.impact} />
+                </div>
+              </li>
+            </Fragment>
           );
         })}
       </ol>
+
+      <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--color-muted)]">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-[7px] rounded-full bg-[var(--color-ink)]" /> their own move
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-[7px] rounded-full border border-[var(--color-muted)]" /> someone else
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-2 rounded-full bg-[var(--color-accent)]" /> launch
+        </span>
+        <span>~ an inferred date, not a stated one</span>
+      </p>
     </div>
   );
 }
