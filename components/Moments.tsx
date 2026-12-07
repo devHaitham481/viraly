@@ -64,7 +64,7 @@ function Card({ step }: { step: Step }) {
             <span className="text-sm font-medium tabular-nums text-[var(--color-ink)]">
               {impact.ratings_at.toLocaleString("en-US")}
             </span>{" "}
-            ratings at the time
+            {impact.ratings_at === 1 ? "rating" : "ratings"} at the time
           </span>
         )}
         {v ? (

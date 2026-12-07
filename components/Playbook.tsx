@@ -58,7 +58,7 @@ function Growth({ row }: { row: ChannelRow }) {
           className="text-xs text-[var(--color-muted)]"
           title="At least one measured step also involved another channel. The readings can't separate them."
         >
-          * shared
+          shares a move with another channel
         </span>
       )}
     </span>
@@ -93,6 +93,7 @@ function Row({ row, events }: { row: ChannelRow; events: Event[] }) {
 
       <div className="mt-1 md:mt-0">
         <span className={looked.cls}>
+          <span className="text-xs text-[var(--color-muted)] md:hidden">checked? </span>
           <span aria-hidden>{looked.mark}</span> {looked.label}
         </span>
         {row.unseen.length > 0 && (
@@ -110,7 +111,7 @@ function Row({ row, events }: { row: ChannelRow; events: Event[] }) {
         <details className="group mt-2 md:col-span-5 md:col-start-1">
           <summary className="cursor-pointer list-none text-xs text-[var(--color-muted)] hover:text-[var(--color-ink)]">
             <span className="inline-block transition-transform group-open:rotate-90" aria-hidden>›</span>{" "}
-            {events.length} event{events.length === 1 ? "" : "s"}
+            {events.length} move{events.length === 1 ? "" : "s"}
           </summary>
           <ul className="mt-2 space-y-1 border-l border-[var(--color-line)] pl-3">
             {events.map((e, i) => (

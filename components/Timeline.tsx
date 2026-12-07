@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { daysBetween, gapLabel, type Impact, type Step, type Verdict } from "@/lib/impact";
 import type { Event } from "@/lib/schema";
-import { CHANNELS, channelOf, isBareRelease, isMaintenanceRelease } from "@/lib/channels";
+import { SOURCE_NAMES, isBareRelease, isMaintenanceRelease, rowLabel } from "@/lib/channels";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -64,9 +64,9 @@ function Action({ event }: { event: Event }) {
         {event.title}
       </a>
       <div className="mt-0.5 text-xs text-[var(--color-muted)]">
-        {CHANNELS[channelOf(event)].label}
+        {rowLabel(event)}
         <span className="mx-1.5 opacity-40">·</span>
-        <span className="font-mono">{event.source}</span>
+        <span>{SOURCE_NAMES[event.source] ?? event.source}</span>
         {/* Named only when someone outside the product did it — "they shipped v1.2" needs no byline. */}
         {event.by && !event.by_founder && (
           <>

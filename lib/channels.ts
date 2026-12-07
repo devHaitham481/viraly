@@ -206,3 +206,32 @@ export const isStockRelease = (e: Event) => {
 
 /** Nothing to say beyond a version number: render quietly, never count as "beyond bug fixes". */
 export const isMaintenanceRelease = (e: Event) => isBareRelease(e) || isStockRelease(e);
+
+/** Where a row came from, in the reader's words — "rdap" and "wayback" are our ids, not theirs. */
+export const SOURCE_NAMES: Partial<Record<SourceId, string>> = {
+  itunes: "App Store",
+  appstore: "archived App Store page",
+  playstore: "archived Google Play page",
+  wayback: "Wayback Machine",
+  structure: "archived site pages",
+  rdap: "domain records",
+  blog: "their blog",
+  podcast: "podcast directory",
+  hackernews: "Hacker News",
+  github: "GitHub",
+  producthunt: "Product Hunt",
+  reddit: "Reddit",
+};
+
+/**
+ * What a timeline row is filed under. Background (a domain registration) and milestones (installs
+ * passing 100,000) pulled no lever, so they never take a channel's name — a domain registration was
+ * showing as "Product releases".
+ */
+export function rowLabel(e: Event): string {
+  const role = roleOf(e);
+  if (role === "context") return "Background";
+  if (role === "outcome") return "Milestone";
+  return CHANNELS[channelOf(e)].label;
+}
+
