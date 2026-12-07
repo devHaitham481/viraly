@@ -1,5 +1,10 @@
 import { Crawler } from "@/components/Crawler";
-import { ReportView } from "@/components/ReportView";
+import Link from "next/link";
+import { TopBar } from "@/components/TopBar";
+import { ReportHeader } from "@/components/ReportHeader";
+import { StatStrip } from "@/components/StatStrip";
+import { Answer } from "@/components/Answer";
+import { GrowthChart } from "@/components/GrowthChart";
 import { DEMO } from "@/lib/demo";
 import type { SourceId } from "@/lib/schema";
 
@@ -62,31 +67,14 @@ export default function Home() {
 
   return (
     <main>
-      {/* ---- nav ------------------------------------------------------------ */}
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <span className="text-lg font-semibold tracking-tight">viraly</span>
-        <div className="flex items-center gap-5 text-sm">
-          <a href="#example" className="text-[var(--color-muted)] transition hover:text-[var(--color-ink)]">
-            Example
-          </a>
-          <a href="#sources" className="text-[var(--color-muted)] transition hover:text-[var(--color-ink)]">
-            Sources
-          </a>
-          <a
-            href="/compare"
-            className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-1.5 transition hover:border-[var(--color-ink)]"
-          >
-            Compare
-          </a>
-        </div>
-      </nav>
+      <TopBar />
 
       {/* ---- hero ----------------------------------------------------------- */}
-      <section className="relative overflow-hidden border-b border-[var(--color-line)] pb-20 pt-14">
+      <section id="top" className="relative overflow-hidden border-b border-[var(--color-line)] pb-20 pt-14">
         {/* A warm wash behind the fold. Decorative only, and never over the text. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(184,83,42,0.10),transparent_70%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(229,83,43,0.08),transparent_70%)]"
         />
 
         <div className="relative mx-auto max-w-6xl px-6 text-center">
@@ -139,21 +127,27 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Framed, so it reads as the product's output rather than as more page copy. */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white shadow-sm [--surface:#fff]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-line)] bg-[var(--color-paper)] px-5 py-3">
-            <div className="flex items-center gap-2.5">
-              <span className="size-2 rounded-full bg-[var(--color-accent)]" />
-              <span className="font-medium">{app.name}</span>
-              <span className="text-sm text-[var(--color-muted)]">{app.domain}</span>
+        {/* A preview of the report, the way a product shows what you'll get, with the way in. */}
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-paper)] shadow-[var(--shadow-raised)]">
+          <div className="space-y-5 p-5 sm:p-8">
+            <div className="rounded-xl border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-card)] sm:p-6">
+              <ReportHeader report={DEMO} />
             </div>
-            <span className="font-mono text-xs text-[var(--color-muted)]">
-              recorded {recorded_at}
-            </span>
+            <StatStrip report={DEMO} />
+            <Answer report={DEMO} methodHref="/r/habitkit#method" />
+            <GrowthChart metrics={DEMO.metrics} events={DEMO.events} basis={DEMO.basis} />
           </div>
-
-          <div className="px-4 pb-12 pt-2 sm:px-10">
-            <ReportView report={DEMO} />
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-line)] bg-white px-5 py-4 sm:px-8">
+            <p className="text-sm text-[var(--color-muted)]">
+              Then: every channel they used, the moments that moved growth, all {events.length} moves, and what we
+              couldn&rsquo;t see.
+            </p>
+            <Link
+              href="/r/habitkit"
+              className="rounded-lg bg-[var(--color-ink)] px-4 py-2 text-sm font-medium text-white hover:bg-black"
+            >
+              Open the full report →
+            </Link>
           </div>
         </div>
       </section>

@@ -32,10 +32,10 @@ function growthLine(row: ChannelRow): { text: string; tone: "up" | "down" | "fla
 }
 
 const TONE = {
-  up: "bg-emerald-600/10 text-emerald-800",
-  down: "bg-[var(--color-accent)]/10 text-[var(--color-accent)]",
-  flat: "bg-[var(--color-ink)]/5 text-[var(--color-ink)]",
-  none: "bg-[var(--color-ink)]/[0.03] text-[var(--color-muted)]",
+  up: { pill: "border-[var(--color-up)]/20 bg-[var(--color-up)]/[0.07] text-[var(--color-up)]", dot: "var(--color-up)" },
+  down: { pill: "border-[var(--color-down)]/20 bg-[var(--color-down)]/[0.07] text-[var(--color-down)]", dot: "var(--color-down)" },
+  flat: { pill: "border-[var(--color-line)] bg-[var(--color-paper)] text-[var(--color-ink)]", dot: "var(--color-muted)" },
+  none: { pill: "border-[var(--color-line)] bg-white text-[var(--color-muted)]", dot: "var(--color-subtle)" },
 };
 
 /** The move that best shows what this channel looked like for them: a recent one that says something. */
@@ -51,38 +51,44 @@ function Card({ row, events }: { row: ChannelRow; events: Event[] }) {
   const span = row.first ? (year(row.first) === year(row.last) ? year(row.first) : `${year(row.first)}–${year(row.last)}`) : "";
   const g = growthLine(row);
   const ex = example(events);
-  const who = row.theirs && row.world ? `${row.theirs} by them, ${row.world} by others` : row.world ? "by others" : "by them";
+  const who = row.theirs && row.world ? `${row.theirs} by them · ${row.world} by others` : row.world ? "All by others" : "All by them";
 
   return (
-    <li className="flex flex-col rounded-xl border border-[var(--color-line)] bg-white p-5">
-      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
-        <span className="size-2 rounded-full" style={{ background: color }} />
-        {FAMILIES[info.family]}
+    <li className="flex flex-col rounded-xl border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-raised)]">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--color-muted)]">
+            <span className="size-1.5 rounded-full" style={{ background: color }} />
+            {FAMILIES[info.family]}
+          </div>
+          <h3 className="mt-1.5 text-[16px] font-semibold leading-snug tracking-[-0.01em]">{info.label}</h3>
+        </div>
+        <span className="tabular shrink-0 rounded-md bg-[var(--color-paper)] px-2 py-1 text-[13px] font-semibold">{n}</span>
       </div>
-      <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug">{info.label}</h3>
-      <p className="mt-0.5 text-sm text-[var(--color-muted)]">
-        {n} move{n === 1 ? "" : "s"} · {who}
+      <p className="mt-1 text-[13px] text-[var(--color-muted)]">
+        {who}
         {span && <> · {span}</>}
       </p>
 
       {ex && (
-        <blockquote className="mt-4 border-l-2 pl-3 text-sm leading-snug" style={{ borderColor: color }}>
+        <div className="mt-4 rounded-lg border border-[var(--color-line)] bg-[var(--color-paper)] p-3 text-[13px] leading-snug">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[var(--color-subtle)]">Example</div>
           <a
             href={ex.url}
             target="_blank"
             rel="noreferrer noopener"
             title={ex.title}
-            className="decoration-[var(--color-line)] underline-offset-4 hover:underline"
+            className="mt-1 block underline-offset-4 hover:underline"
           >
             {displayTitle(ex)}
           </a>
-          <div className="mt-1 text-xs text-[var(--color-muted)]">{longDate(ex.date)}</div>
-        </blockquote>
+          <div className="tabular mt-1 text-xs text-[var(--color-muted)]">{longDate(ex.date)}</div>
+        </div>
       )}
 
       <div className="mt-auto pt-4">
-        <span className={`inline-block rounded-md px-2 py-1 text-xs font-medium leading-snug ${TONE[g.tone]}`}>
-          {g.tone === "up" ? "↑ " : g.tone === "down" ? "↓ " : ""}
+        <span className={`inline-flex items-start gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-snug ${TONE[g.tone].pill}`}>
+          <span className="mt-[5px] size-1.5 shrink-0 rounded-full" style={{ background: TONE[g.tone].dot }} />
           {g.text}
         </span>
         {row.looked === "partial" && row.unseen.length > 0 && (
@@ -123,7 +129,7 @@ export function Playbook({ report }: { report: Pick<Report, "playbook" | "events
 
   return (
     <>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {used.map((row) => (
           <Card key={row.channel} row={row} events={eventsFor(row)} />
         ))}
@@ -171,8 +177,8 @@ function Blind({ rows }: { rows: ChannelRow[] }) {
     byFamily.set(f, [...(byFamily.get(f) ?? []), r]);
   }
   return (
-    <div className="mt-6 rounded-xl border border-dashed border-[var(--color-line)] p-5 text-sm">
-      <h3 className="font-semibold">Can&rsquo;t be seen from public data</h3>
+    <div className="mt-6 rounded-xl border border-dashed border-[var(--color-line-strong)] bg-white/60 p-5 text-sm">
+      <h3 className="text-[15px] font-semibold">Can&rsquo;t be seen from public data</h3>
       <p className="mt-1 text-[var(--color-muted)]">
         These may well have mattered — we just can&rsquo;t check them. Nothing here means they weren&rsquo;t used.
       </p>

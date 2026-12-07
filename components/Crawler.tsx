@@ -224,7 +224,7 @@ export function Crawler({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          <ReportView report={result} complete={result.pending === 0} queueAhead={result.queue_ahead} />
+          <ReportView report={result} complete={result.pending === 0} queueAhead={result.queue_ahead} header={false} />
         </div>
       )}
 

@@ -61,7 +61,7 @@ export const FAMILIES: Record<Family, string> = {
   paid: "Paid ads",
   outreach: "Communities and outreach",
   product_led: "Built into the product",
-  moves: "Product, pricing and message",
+  moves: "Product moves",
 };
 
 /** Matches the `--color-fam-*` tokens in globals.css; SVG needs the value, not the class. */

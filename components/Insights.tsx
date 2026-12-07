@@ -63,14 +63,10 @@ function Figure({
   loud?: boolean;
 }) {
   return (
-    <div className="border-t border-[var(--color-line)] py-3">
-      <dt className="text-xs text-[var(--color-muted)]">{label}</dt>
-      <dd
-        className={`mt-0.5 tabular-nums ${loud ? "text-2xl font-semibold text-[var(--color-accent)]" : "text-lg"}`}
-      >
-        {value}
-      </dd>
-      {hint && <p className="mt-0.5 text-xs text-[var(--color-muted)]">{hint}</p>}
+    <div className="border-t border-[var(--color-line)] py-4">
+      <dt className="text-[12px] font-medium text-[var(--color-muted)]">{label}</dt>
+      <dd className={`tabular mt-1 font-semibold tracking-[-0.01em] ${loud ? "text-[20px]" : "text-[17px]"}`}>{value}</dd>
+      {hint && <p className="mt-1 text-xs leading-snug text-[var(--color-muted)]">{hint}</p>}
     </div>
   );
 }
@@ -100,7 +96,7 @@ export function InsightsPanel({ insights: i, name, bare = false }: { insights: I
         </>
       )}
 
-      <dl className="mt-4 grid grid-cols-2 gap-x-8 sm:grid-cols-3">
+      <dl className={`${bare ? "" : "mt-4 "}grid grid-cols-2 gap-x-8 sm:grid-cols-3`}>
         {i.year_one && (
           <Figure
             // Only call it "after year 1" when the reading is actually near the anniversary.

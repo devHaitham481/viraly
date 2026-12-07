@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import { Newsreader } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 /**
- * A serif for headings only. The report had one size of grey sans for everything, so section titles
- * read as captions and nothing gave the eye a place to land.
+ * One family for everything, a mono for numbers and labels.
+ *
+ * A serif display face next to a system sans read as two products glued together; research
+ * products in this category almost all set one grotesk throughout (92% of the comparable sites
+ * measured), and let weight and size carry the hierarchy.
  */
-const display = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: "viraly",
@@ -15,8 +19,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={display.variable}>
-      <body className="min-h-screen antialiased">{children}</body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
 }

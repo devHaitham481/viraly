@@ -7,127 +7,172 @@ import { GrowthChart } from "./GrowthChart";
 import { Timeline } from "./Timeline";
 import { InsightsPanel } from "./Insights";
 import { CoverageReport } from "./CoverageReport";
+import { ReportHeader } from "./ReportHeader";
+import { KeyFacts } from "./KeyFacts";
 
 /**
- * One report, laid out as a page someone reads top to bottom (`REPORT.md` §4):
+ * One report, laid out as a product page (`REPORT.md` §4):
  *
- *   the numbers · the answer · 01 growth, with the moments that matter marked on it ·
- *   02 what they did, channel by channel · 03 every move, in order (folded) · 04 more numbers ·
- *   05 how to read this — every caveat, said once, plus what we checked.
+ *   header (icon, name, developer, links) · section tabs ·
+ *   [ the numbers · the answer · growth · channels · every move · more numbers · how to read this ]
+ *   [ key facts, pinned ]
  *
- * The first version stacked the same parts in grey 14px labels, repeated its caveats in six places
- * and put the numbers at the bottom. The content is unchanged; the order, the hierarchy and how
- * often each limit is said are what changed.
- *
- * Rendered by the landing page's worked example and by a live crawl alike, so the two can't drift.
- * While a crawl is still running, the parts that summarise stay hidden: a summary of half the
- * sources is a confident claim about the whole.
+ * Rendered by the report route and by a live crawl alike, so the two can't drift. While a crawl is
+ * still running, the parts that summarise stay hidden: a summary of half the sources is a confident
+ * claim about the whole.
  */
+
+const TABS = [
+  ["overview", "Overview"],
+  ["growth", "Growth"],
+  ["channels", "Channels"],
+  ["timeline", "Timeline"],
+  ["method", "How to read this"],
+] as const;
+
 export function ReportView({
   report,
   complete = true,
   queueAhead,
+  header = true,
 }: {
   report: Report;
   complete?: boolean;
   queueAhead?: number;
+  /** The live crawl page draws its own identity card above; the report route wants this one. */
+  header?: boolean;
 }) {
   // A report that failed its own checks shows its evidence and the failures, never its conclusions.
   const summarise = complete && report.withheld.length === 0;
   const years = report.steps.length
     ? `${report.steps[0].date.slice(0, 4)}–${report.steps.at(-1)!.date.slice(0, 4)}`
     : "";
+  const tabs = TABS.filter(([id]) => summarise || id === "growth" || id === "timeline" || id === "method");
 
   return (
-    <>
-      {complete && report.withheld.length > 0 && <Withheld report={report} />}
+    <div>
+      {header && <ReportHeader report={report} />}
 
-      {summarise && (
-        <div className="mt-8">
-          <StatStrip report={report} />
-        </div>
-      )}
-      {summarise && <Answer report={report} />}
+      <nav
+        aria-label="Report sections"
+        className="sticky top-0 z-20 -mx-4 mt-6 border-b border-[var(--color-line)] bg-[var(--color-paper)]/90 px-4 backdrop-blur sm:mx-0 sm:px-0"
+      >
+        <ul className="flex gap-1 overflow-x-auto text-[13px] font-medium">
+          {tabs.map(([id, label]) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className="block whitespace-nowrap border-b-2 border-transparent px-3 py-3 text-[var(--color-muted)] hover:border-[var(--color-line-strong)] hover:text-[var(--color-ink)]"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      {report.metrics.length > 0 && (
-        <Section
-          n={1}
-          title="Growth, and what came before it"
-          lead="App Store ratings over time. The numbered points are the moments worth a look: the launch, every move followed by a change in growth, the first price change and headline rewrites."
-        >
-          <GrowthChart
-            metrics={report.metrics}
-            events={report.events}
-            moments={summarise ? report.moments : []}
-            basis={report.basis}
-          />
-          {report.metrics.filter((m) => m.metric === "ios_rating_count").length < 3 && (
-            <p className="mt-2 text-xs text-[var(--color-muted)]">
-              Only a live reading so far — the dated series comes from archived App Store pages.
-            </p>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="min-w-0">
+          {complete && report.withheld.length > 0 && <Withheld report={report} />}
+
+          {summarise && (
+            <div id="overview" className="scroll-mt-24 space-y-5">
+              <StatStrip report={report} />
+              <Answer report={report} />
+            </div>
           )}
-        </Section>
-      )}
 
-      {summarise && (
-        <Section
-          n={2}
-          title="What they did, channel by channel"
-          lead={<>Each card is a channel they used, with one real example. &ldquo;Growth rose&rdquo; means new ratings came in faster right after a move than before it.</>}
-        >
-          <Playbook report={report} />
-        </Section>
-      )}
+          {report.metrics.length > 0 && (
+            <Section
+              id="growth"
+              title="Growth, and what came before it"
+              lead="The numbered points are the moments worth a look: the launch, every move followed by a change in growth, the first price change and headline rewrites."
+            >
+              <GrowthChart
+                metrics={report.metrics}
+                events={report.events}
+                moments={summarise ? report.moments : []}
+                basis={report.basis}
+              />
+            </Section>
+          )}
 
-      <Section n={3} title="Every move, in order" lead={summarise ? report.attribution : undefined}>
-        <details className="group rounded-xl border border-[var(--color-line)] bg-white" open={!summarise}>
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-medium hover:bg-[var(--color-paper)]">
-            <span>
-              {report.events.length} moves{years && <span className="font-normal text-[var(--color-muted)]"> · {years}</span>}
-            </span>
-            <span className="text-xs font-normal text-[var(--color-muted)]">
-              <span className="group-open:hidden">Show all</span>
-              <span className="hidden group-open:inline">Hide</span>
-            </span>
-          </summary>
-          <div className="border-t border-[var(--color-line)] px-3 pb-4 sm:px-5">
-            <Timeline steps={report.steps} />
-          </div>
-        </details>
-      </Section>
+          {summarise && (
+            <Section
+              id="channels"
+              title="What they did, channel by channel"
+              lead={<>Each card is a channel they used, with one real example. &ldquo;Growth rose&rdquo; means new ratings came in faster right after a move than before it.</>}
+            >
+              <Playbook report={report} />
+            </Section>
+          )}
 
-      {summarise && (
-        <Section n={4} title="More numbers">
-          <InsightsPanel insights={report.insights} name={report.app.name} bare />
-        </Section>
-      )}
-
-      <Section n={summarise ? 5 : 4} id="how-to-read" title="How to read this">
-        <div className="max-w-2xl space-y-3 text-[15px] leading-relaxed">
-          {summarise && <p>{report.brief.caveat}</p>}
-          {/* The caveat above already says how many moves we could check; don't say it twice. */}
-          {summarise && <p>{report.answer.unseen.split(/(?<=\.)\s+/).filter((s) => !/^We could check/.test(s)).join(" ")}</p>}
-          <p className="text-[var(--color-muted)]">{report.basis}</p>
-          {summarise && report.brief.paragraphs.length > 0 && (
-            <details className="group">
-              <summary className="cursor-pointer list-none text-[var(--color-muted)] hover:text-[var(--color-ink)]">
-                <span className="inline-block transition-transform group-open:rotate-90" aria-hidden>›</span> The whole story in sentences
+          <Section id="timeline" title="Every move, in order" lead={summarise ? report.attribution : undefined}>
+            <details className="group overflow-hidden rounded-xl border border-[var(--color-line)] bg-white shadow-[var(--shadow-card)]" open={!summarise}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm hover:bg-[var(--color-paper)]">
+                <span className="font-medium">
+                  {report.events.length} moves
+                  {years && <span className="font-normal text-[var(--color-muted)]"> · {years}</span>}
+                </span>
+                <span className="rounded-md border border-[var(--color-line)] px-2.5 py-1 text-xs font-medium">
+                  <span className="group-open:hidden">Show all</span>
+                  <span className="hidden group-open:inline">Hide</span>
+                </span>
               </summary>
-              <div className="mt-3 space-y-2.5">
-                {report.brief.paragraphs.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
+              <div className="border-t border-[var(--color-line)] px-3 pb-4 sm:px-5">
+                <Timeline steps={report.steps} />
               </div>
             </details>
+          </Section>
+
+          {summarise && (
+            <Section title="More numbers">
+              <div className="rounded-xl border border-[var(--color-line)] bg-white px-5 pb-5 pt-1 shadow-[var(--shadow-card)]">
+                <InsightsPanel insights={report.insights} name={report.app.name} bare />
+              </div>
+            </Section>
           )}
+
+          <Section id="method" title="How to read this">
+            <div className="rounded-xl border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-card)] sm:p-6">
+              <div className="max-w-2xl space-y-3 text-[15px] leading-relaxed">
+                {summarise && <p>{report.brief.caveat}</p>}
+                {/* The caveat above already says how many moves we could check; don't say it twice. */}
+                {summarise && (
+                  <p>{report.answer.unseen.split(/(?<=\.)\s+/).filter((s) => !/^We could check/.test(s)).join(" ")}</p>
+                )}
+                <p className="text-[var(--color-muted)]">{report.basis}</p>
+                {summarise && report.brief.paragraphs.length > 0 && (
+                  <details className="group">
+                    <summary className="cursor-pointer list-none font-medium hover:underline">
+                      <span className="inline-block transition-transform group-open:rotate-90" aria-hidden>›</span> The whole story in sentences
+                    </summary>
+                    <div className="mt-3 space-y-2.5 text-[var(--color-muted)]">
+                      {report.brief.paragraphs.map((p, i) => (
+                        <p key={i}>{p}</p>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </div>
+              <CoverageReport coverage={report.coverage} queueAhead={queueAhead} violations={report.violations} />
+            </div>
+            <p className="mt-6 text-xs text-[var(--color-muted)]">
+              Independent research from public sources, as of {report.as_of}. Not affiliated with or
+              endorsed by {report.app.name}. Every row links to the page it came from.
+            </p>
+          </Section>
         </div>
-        <CoverageReport coverage={report.coverage} queueAhead={queueAhead} violations={report.violations} />
-        <p className="mt-8 border-t border-[var(--color-line)] pt-4 text-xs text-[var(--color-muted)]">
-          Independent research from public sources, as of {report.as_of}. Not affiliated with or
-          endorsed by {report.app.name}. Every row links to the page it came from.
-        </p>
-      </Section>
-    </>
+
+        {summarise && (
+          <div className="hidden lg:block">
+            <div className="sticky top-16">
+              <KeyFacts report={report} />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -138,8 +183,8 @@ export function ReportView({
 function Withheld({ report }: { report: Report }) {
   const errors = report.violations.filter((v) => v.level === "error");
   return (
-    <section className="mt-10 rounded-xl border border-[var(--color-accent)]/40 bg-white p-5 sm:p-6">
-      <h2 className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-accent)]">Summary withheld</h2>
+    <section className="rounded-xl border border-[var(--color-accent)]/30 bg-white p-6 shadow-[var(--shadow-card)]">
+      <h2 className="text-[19px] font-semibold text-[var(--color-accent)]">Summary withheld</h2>
       <p className="mt-2 text-[15px] leading-relaxed">
         Something in this report doesn&rsquo;t add up — it failed {errors.length} of our own
         check{errors.length === 1 ? "" : "s"} — so we&rsquo;re not showing a summary. The timeline and sources

@@ -1,38 +1,43 @@
 import type { Report } from "@/lib/report";
 
 /**
- * The answer, in two sentences a person reads at a glance.
- *
- * It used to give equal weight to a five-sentence list of what we couldn't see, so the longest thing
- * above the fold was a caveat. The limits haven't gone anywhere: the one that changes how to read
- * the page (data that starts years late, or channels nobody can see) stays here in a single line,
- * and the rest lives once, in full, under "How to read this".
+ * The answer, as the first thing on the page after the header: one headline, one sentence on what
+ * came right before growth, and the one limit that changes how to read it. Everything else about
+ * limits lives once, in full, under "How to read this".
  */
-export function Answer({ report }: { report: Pick<Report, "app" | "answer" | "brief"> }) {
+export function Answer({
+  report,
+  methodHref = "#method",
+}: {
+  report: Pick<Report, "app" | "answer" | "brief">;
+  /** Where "how to read this" points; the landing page's preview links into the full report. */
+  methodHref?: string;
+}) {
   const { app, answer } = report;
-  // Of the "what we couldn't see" sentences, only the ones that change how to read the answer.
   const keyLimit = answer.unseen
     .split(/(?<=\.)\s+/)
     .filter((s) => /first snapshot|can't be seen from public data/.test(s))
     .join(" ");
 
   return (
-    <section className="mt-10">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-accent)]">
+    <section className="rounded-xl border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
+      <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--color-accent)]">
+        <span className="size-1.5 rounded-full bg-[var(--color-accent)]" />
         How {app.name} got its users
-      </p>
-      <h2 className="mt-2 max-w-3xl font-[family-name:var(--font-display)] text-[2rem] leading-[1.15] tracking-tight text-balance sm:text-[2.5rem]">
+      </div>
+      <h2 className="mt-3 max-w-3xl text-[26px] font-semibold leading-[1.2] tracking-[-0.025em] text-balance sm:text-[32px]">
         {answer.shape}
       </h2>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed">
-        {answer.coincided} <span className="text-[var(--color-muted)]">That&rsquo;s timing, not proof.</span>
-      </p>
-      <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--color-muted)]">
-        {keyLimit && <>{keyLimit} </>}
-        <a href="#how-to-read" className="whitespace-nowrap underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-[var(--color-ink)]">
-          How to read this ↓
+      <p className="mt-4 max-w-3xl text-[17px] leading-relaxed text-[#3f3f46]">{answer.coincided}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[var(--color-line)] pt-4 text-[13px] text-[var(--color-muted)]">
+        <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-paper)] px-2.5 py-0.5 font-medium text-[var(--color-ink)]">
+          Timing, not proof
+        </span>
+        {keyLimit && <span className="max-w-2xl">{keyLimit}</span>}
+        <a href={methodHref} className="ml-auto font-medium text-[var(--color-ink)] underline-offset-4 hover:underline">
+          How to read this →
         </a>
-      </p>
+      </div>
     </section>
   );
 }

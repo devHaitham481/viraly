@@ -1,12 +1,26 @@
 @import "tailwindcss";
 
+/*
+ * A neutral product palette: white surfaces on a near-white page, cool greys, one accent.
+ *
+ * Token names are unchanged (ink, paper, muted, line, accent) so every component picks the new values
+ * up; only what they mean moved — from a warm beige editorial page to a product surface.
+ */
 @theme {
-  --color-ink: #16150f;
-  --color-paper: #faf9f5;
-  --color-muted: #6b6857;
-  --color-line: #e3e0d4;
-  --color-accent: #b8532a;
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --color-ink: #0a0a0b;
+  --color-paper: #f7f7f8;
+  --color-muted: #6b6b76;
+  --color-subtle: #9a9aa4;
+  --color-line: #e6e6ea;
+  --color-line-strong: #d4d4da;
+  --color-accent: #e5532b;
+  --color-up: #0f8a5f;
+  --color-down: #c2410c;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  /* Kept so older class names resolve; the display face is the same family now. */
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
   /* One colour per channel family, so a channel is recognisable before it is read. */
   --color-fam-content: #2f6fdb;
@@ -14,16 +28,20 @@
   --color-fam-paid: #17936a;
   --color-fam-outreach: #d99a14;
   --color-fam-product_led: #d24d8b;
-  --color-fam-moves: #6b6857;
+  --color-fam-moves: #6b6b76;
+
+  --shadow-card: 0 1px 2px rgb(10 10 11 / 0.04), 0 1px 1px rgb(10 10 11 / 0.03);
+  --shadow-raised: 0 1px 2px rgb(10 10 11 / 0.05), 0 8px 24px -12px rgb(10 10 11 / 0.12);
 }
 
 html, body { background: var(--color-paper); color: var(--color-ink); }
+body { font-feature-settings: "cv11", "ss01"; }
+.tabular { font-variant-numeric: tabular-nums; }
 
 /*
  * What the timeline is sitting on.
  *
  * Its year headers are sticky and need an opaque backing, which has to match the surface behind
- * them — the page on a live crawl, a white panel in the worked example on the landing page. A
- * hardcoded colour is right in one place and a grey band across the other.
+ * them. A hardcoded colour is right in one place and a grey band across the other.
  */
-:root { --surface: var(--color-paper); }
+:root { --surface: #fff; }
