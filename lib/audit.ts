@@ -12,6 +12,7 @@
  */
 
 import type { Event, Metric } from "./schema.ts";
+import { isNotTheSite, looksLikeChrome } from "./boilerplate.ts";
 
 export interface Violation {
   rule: string;
@@ -22,6 +23,9 @@ export interface Violation {
 
 /** The App Store opened in July 2008; nothing app-related predates it. */
 const EPOCH = "2008-07-10";
+
+/** A cumulative series may dip this much (review removals) before it means another app's data. */
+const SERIES_DROP_TOLERANCE = 0.05;
 
 /** Cumulative series that can only ever go up. */
 const MONOTONIC = new Set(["ios_rating_count", "play_installs", "play_rating_count"]);
@@ -66,10 +70,13 @@ export function auditCrawl(
     list.sort((a, b) => a.date.localeCompare(b.date));
     for (let i = 1; i < list.length; i++) {
       if (list[i].value < list[i - 1].value) {
-        // The signature of parsing another app's page, or of mixing two crawls together.
+        // A large fall is the signature of parsing another app's page, or of mixing two crawls.
+        // A small one is real: Apple removes reviews, and Tellonym's count dipped 0.4% doing so.
+        const drop = (list[i - 1].value - list[i].value) / list[i - 1].value;
         push(
           "series_decreased",
           `${name} fell ${list[i - 1].value} → ${list[i].value} at ${list[i].date}`,
+          drop > SERIES_DROP_TOLERANCE ? "error" : "warn",
         );
       }
     }
@@ -128,6 +135,88 @@ export function auditCrawl(
       `${installReadings} install readings but no review count — the Play pattern may have moved`,
       "warn",
     );
+  }
+
+  return v;
+}
+
+/**
+ * Report invariants — the same idea one layer up.
+ *
+ * `auditCrawl` checks the rows. This checks what a reader is *told*: that the words agree with the
+ * numbers, that no claim reaches outside the window the data covers, and that nothing is credited
+ * for being present when it is present everywhere. Every rule here is a class of failure a real
+ * report shipped with (BeReal, 2026-10-06), stated so it holds for any app rather than patched for
+ * one.
+ *
+ * Takes plain fields rather than `Report` so `report.ts` can call it while building one.
+ */
+export interface ReportFacts {
+  stepCount: number;
+  launchDate: string | null;
+  firstReading: string | null;
+  /** Every sentence the report shows as prose. */
+  text: string[];
+  /** The "where growth coincided" line, checked for uninformative credit. */
+  coincided: string;
+  /** The "what we couldn't see" line. */
+  unseen: string;
+  /** Share of reading intervals each channel has a move in, 0–1. */
+  channelPresence: Record<string, number>;
+  /** Channels named in the coincided line. */
+  creditedChannels: string[];
+  /** Titles of events whose text was read off the product's own website (positioning, structure). */
+  siteTitles: string[];
+}
+
+/** Presence above this and a channel is background, not a candidate cause. */
+export const UBIQUITOUS = 0.6;
+/** A first reading this long after launch leaves the early story outside the data. */
+export const LATE_READINGS_DAYS = 365;
+
+/** Words that claim cause. The report's strongest permitted verb is "coincided". */
+const CAUSAL = /\b(caused|drove|driven by|led to|resulted in|because of|thanks to|worked|failed)\b/i;
+
+export function auditReport(f: ReportFacts): Violation[] {
+  const v: Violation[] = [];
+  const push = (rule: string, detail: string, level: Violation["level"] = "error") =>
+    v.push({ rule, detail, level });
+
+  for (const t of f.text) {
+    // Words must agree with numbers.
+    // A count of steps can name a subset ("8 of 50 steps", "Of 8 steps with usable data") but never
+    // exceed the total, and a stated total must be the total. BeReal's headline said 129 of 55.
+    // "moves" is the reader's word for steps (plain-language pass, 2026-12); both are checked.
+    for (const m of t.matchAll(/(\d[\d,]*) (?:recorded |measurable )?(?:steps?|moves?)\b( on record)?/g)) {
+      const n = Number(m[1].replace(/,/g, ""));
+      if (n > f.stepCount || (m[2] && n !== f.stepCount)) {
+        push("count_mismatch", `"${m[0]}" but the report has ${f.stepCount} steps`);
+      }
+    }
+    for (const m of t.matchAll(/(?:accelerat\w* (\d+(?:\.\d+)?)×|(\d+(?:\.\d+)?)× faster)/g)) {
+      if (Number(m[1] ?? m[2]) < 1) push("direction_contradiction", `"${m[0]}" — a multiple below 1 is a slowdown`);
+    }
+    if (CAUSAL.test(t)) push("causal_claim", t.slice(0, 120));
+  }
+
+  // No claim about a window the data doesn't cover.
+  if (f.launchDate && f.firstReading) {
+    const lag = (Date.parse(f.firstReading) - Date.parse(f.launchDate)) / 86_400_000;
+    if (lag > LATE_READINGS_DAYS && !/readings? (start|begin)|first snapshot|data (starts|begins)/i.test(`${f.coincided} ${f.unseen}`)) {
+      push("window_unstated", `first growth reading is ${Math.round(lag)} days after launch and the answer doesn't say so`);
+    }
+  }
+
+  // Nothing is credited for being present everywhere.
+  for (const c of f.creditedChannels) {
+    const p = f.channelPresence[c] ?? 0;
+    if (p >= UBIQUITOUS) push("ubiquitous_credit", `${c} is in ${Math.round(p * 100)}% of reading intervals — coinciding with it says nothing`);
+  }
+
+  // The page's own copy, not its menu, gate or a parked-domain listing.
+  for (const t of f.siteTitles) {
+    if (looksLikeChrome(t)) push("chrome_as_content", t.slice(0, 120));
+    if (isNotTheSite(t)) push("not_the_site", t.slice(0, 120));
   }
 
   return v;

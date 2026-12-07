@@ -12,9 +12,7 @@
 
 import raw from "../fixtures/golden/demo-habitkit.json" with { type: "json" };
 import type { AppIdentity, Coverage, Event, Metric } from "./schema.ts";
-import { computeInsights } from "./insights.ts";
-import { buildBrief } from "./brief.ts";
-import { attributionSummary, buildSteps } from "./impact.ts";
+import { buildReport } from "./report.ts";
 
 export interface DemoCrawl {
   /** The day the fixtures were recorded. Shown, so nothing implies the numbers are live. */
@@ -25,17 +23,12 @@ export interface DemoCrawl {
   coverage: Coverage[];
 }
 
-const crawl = raw as unknown as DemoCrawl;
-
-const insights = computeInsights(crawl.events, crawl.metrics);
-const steps = buildSteps(crawl.events, crawl.metrics);
+export const DEMO_CRAWL = raw as unknown as DemoCrawl;
+const crawl = DEMO_CRAWL;
 
 export const DEMO = {
-  ...crawl,
-  insights,
-  steps,
-  brief: buildBrief(crawl.app.name, crawl.events, crawl.metrics, insights, steps),
-  attribution: attributionSummary(steps),
+  ...buildReport(crawl, { as_of: crawl.recorded_at }),
+  recorded_at: crawl.recorded_at,
   /** Sources that returned rows, over sources attempted. The honest denominator. */
   sources_ok: crawl.coverage.filter((c) => c.status === "ok" || c.status === "partial").length,
   span: {

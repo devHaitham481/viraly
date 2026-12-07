@@ -19,6 +19,7 @@ import { clip, unwrap } from "../text.ts";
 import type { Ctx } from "../fetcher.ts";
 import type { Source, SourceResult } from "./registry.ts";
 import { scopedValue } from "./scope.ts";
+import { isStockReleaseNote } from "../boilerplate.ts";
 
 const CDX = "http://web.archive.org/cdx/search/cdx";
 
@@ -257,32 +258,100 @@ const GENERIC_NOTES =
 /** The first sentence of a changelog entry — enough to say what shipped, not a reproduction of it. */
 export function summarizeNotes(raw: string | undefined): string | undefined {
   if (!raw) return undefined;
-  const first = unwrap(raw.replace(/\\+n/g, "\n").replace(/\\+"/g, '"'))
+  const lines = unwrap(raw.replace(/\\+n/g, "\n").replace(/\\+"/g, '"'))
     .split(/\n|(?<=[.!?])\s+/)
     // Strip list bullets and any trailing escape artefact the blob leaked.
     .map((s) => s.replace(/^[-•*\s]+/, "").replace(/\\+$/, "").trim())
-    .find((s) => s.length > 12);
-  if (!first || GENERIC_NOTES.test(first)) return undefined;
+    .filter((s) => s.length > 0);
+  const at = lines.findIndex((s) => s.length > 12);
+  let first = at < 0 ? undefined : lines[at];
+  // A heading line ("New Habit Detail View & Improvements:") says a list follows; the first item is
+  // what actually shipped, so join it rather than quoting a sentence that stops at its colon.
+  if (first?.endsWith(":") && lines[at + 1]) first = `${first} ${lines[at + 1]}`;
+  if (!first || GENERIC_NOTES.test(first) || isStockReleaseNote(first)) return undefined;
   // Anything that is only boilerplate with a word in front is still boilerplate.
   if (/^[\w\s]{0,20}(bug ?fixes|performance optimi[sz]ations?)\.?$/i.test(first)) return undefined;
   return clip(first, 96);
 }
 
-/** The closing quote of a release note is the one followed by the next key or the object's end. */
-const NOTES_BOUNDED = /"releaseNotes":"([\s\S]*?)"(?=\s*,\s*"[a-zA-Z_]\w*"\s*:|\s*\})/;
+/**
+ * Cut one JSON value out of a page, starting at its opening bracket, and parse it.
+ *
+ * Apple embeds its data at two escape levels: plain JSON in newer pages, and JSON inside a JSON
+ * string (every quote arriving as `\"`) in older ones. `level` is the number of backslashes in front
+ * of a structural quote at the depth we're reading; a quote with any other count belongs to a
+ * string's content. Reading by real boundaries is the point: the old pattern-based reader found
+ * `versionDisplay` and scanned *forward* for `releaseDate`, and when Apple reordered the fields in
+ * 2025 every release took the date and notes of the one after it.
+ */
+export function parseEmbeddedJson(text: string, open: number, level: 0 | 1): unknown {
+  const opener = text[open];
+  if (opener !== "[" && opener !== "{") return undefined;
+  let depth = 0;
+  let inString = false;
+  for (let i = open; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      let slashes = 0;
+      for (let j = i - 1; j >= 0 && text[j] === "\\"; j--) slashes++;
+      if (slashes === level) inString = !inString;
+      continue;
+    }
+    if (inString) continue;
+    if (c === "[" || c === "{") depth++;
+    else if (c === "]" || c === "}") {
+      depth--;
+      if (depth === 0) {
+        let raw = text.slice(open, i + 1);
+        try {
+          if (level === 1) raw = JSON.parse(`"${raw}"`);
+          return JSON.parse(raw);
+        } catch {
+          return undefined;
+        }
+      }
+    }
+  }
+  return undefined;
+}
 
+interface RawVersion {
+  versionDisplay?: unknown;
+  releaseDate?: unknown;
+  releaseNotes?: unknown;
+}
+
+/** "Mon Aug 31 2026 07:56:26 GMT+0000 (…)" or an ISO stamp → `YYYY-MM-DD`, or null. */
+function isoDay(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
+  const t = Date.parse(raw.replace(/\s*\(.*\)\s*$/, ""));
+  return Number.isNaN(t) ? null : new Date(t).toISOString().slice(0, 10);
+}
+
+/**
+ * The subject's release history from one capture: version, Apple's own date, and the notes that
+ * belong to *that* entry. A null note stays null — it never borrows a neighbour's.
+ *
+ * Two layouts are read:
+ *   - `versionHistory: [{versionDisplay, releaseDate, releaseNotes}, …]`, scoped to the subject by
+ *     the nearest app id before it (a page carries histories for every app it links to);
+ *   - 2026 pages: `TitledParagraph` items with `primarySubtitle: "Version x"` and a date string.
+ *     These appear only in the subject's own "Version History" shelf.
+ */
 export function extractVersions(html: string, iosId: string): VersionRelease[] {
-  // Unescape once, as `extractOffers` does. The blob is attribute-escaped inside a script tag, so
-  // raw quotes arrive as \" and any pattern written against them fights the escaping instead of
-  // the data — which is why release notes silently never parsed.
-  const text = html.replace(/\\"/g, '"');
-
   const found = new Map<string, { date: string; notes?: string }>();
-  const idPattern = /(?:"id":"?|\/id)(\d{6,12})/g;
+  const add = (version: unknown, date: string | null, notes: unknown) => {
+    if (typeof version !== "string" || !version.trim() || version.length > 24 || !date) return;
+    const v = version.trim();
+    const summary = summarizeNotes(typeof notes === "string" ? notes : undefined);
+    const prior = found.get(v);
+    if (!prior || date < prior.date) found.set(v, summary ? { date, notes: summary } : { date });
+  };
 
+  // ---- layout 1: versionHistory arrays, at either escape level ----------------
   const idMarks: { at: number; id: string }[] = [];
-  for (const m of text.matchAll(idPattern)) idMarks.push({ at: m.index!, id: m[1] });
-
+  for (const m of html.matchAll(/(?:\\?"id\\?":\\?"?|\/id)(\d{6,12})/g)) idMarks.push({ at: m.index!, id: m[1] });
   const ownerOf = (at: number): string | null => {
     let owner: string | null = null;
     for (const mark of idMarks) {
@@ -292,34 +361,25 @@ export function extractVersions(html: string, iosId: string): VersionRelease[] {
     return owner;
   };
 
-  for (const block of text.matchAll(/versionHistory/g)) {
-    if (ownerOf(block.index!) !== iosId) continue;
-
-    const nextBlock = text.indexOf("versionHistory", block.index! + 1);
-    const region = text.slice(block.index!, nextBlock === -1 ? block.index! + 120_000 : nextBlock);
-
-    // One entry at a time: find each version, then read only its own window. A single sweeping
-    // pattern lets one entry's fields be matched against the next entry's.
-    for (const m of region.matchAll(/"versionDisplay":"([^"]{1,24})"/g)) {
-      const version = m[1];
-      const window = region.slice(m.index!, m.index! + 1_400);
-      const date = /"releaseDate":"(\d{4}-\d{2}-\d{2})"/.exec(window)?.[1];
-      if (!date) continue;
-      // `text` has already had \" collapsed to ", so a quotation mark inside a note is
-      // indistinguishable from the one that closes it — which silently cut every note at its first
-      // quote: "…caused the Month view to ignore the" instead of the whole sentence. Bound the
-      // value at a real JSON boundary (the next key, or the end of the object) and keep the old
-      // pattern as a fallback, because 41 of 3,041 notes in the corpus end in a shape the bounded
-      // form does not match, and losing one is worse than shortening one.
-      const rawNotes =
-        NOTES_BOUNDED.exec(window)?.[1] ?? /"releaseNotes":"((?:[^"\\]|\\.)*)"/.exec(window)?.[1];
-      const notes = summarizeNotes(rawNotes);
-
-      const prior = found.get(version);
-      // Later captures repeat the same history; the earliest date seen wins.
-      if (!prior || date < prior.date) found.set(version, { date, notes: notes ?? prior?.notes });
-      else if (!prior.notes && notes) prior.notes = notes;
+  for (const m of html.matchAll(/(\\?)"versionHistory\\?":\s*\[/g)) {
+    if (ownerOf(m.index!) !== iosId) continue;
+    const level = m[1] ? 1 : 0;
+    const entries = parseEmbeddedJson(html, m.index! + m[0].length - 1, level);
+    if (!Array.isArray(entries)) continue;
+    for (const e of entries as RawVersion[]) {
+      if (e && typeof e === "object") add(e.versionDisplay, isoDay(e.releaseDate), e.releaseNotes);
     }
+  }
+
+  // ---- layout 2: TitledParagraph items (2026) --------------------------------
+  for (const m of html.matchAll(/\{"\$kind":"TitledParagraph"/g)) {
+    const item = parseEmbeddedJson(html, m.index!, 0) as
+      | { text?: unknown; primarySubtitle?: unknown; secondarySubtitle?: unknown }
+      | undefined;
+    const version = typeof item?.primarySubtitle === "string"
+      ? /^Version\s+(\S+)$/.exec(item.primarySubtitle.trim())?.[1]
+      : undefined;
+    if (item && version) add(version, isoDay(item.secondarySubtitle), item.text);
   }
 
   return [...found]
@@ -442,26 +502,46 @@ export function deriveEvents(snaps: StoreSnapshot[], developer: string | null): 
 
   // Version history is absolute, not a diff: each capture carries the full list, so the union across
   // captures reconstructs the release timeline with Apple's own exact dates.
-  const versions = new Map<string, { date: string; notes?: string; snap: StoreSnapshot }>();
+  //
+  // Merged by agreement, not by "earliest wins": a single misread capture used to override every
+  // correct one, because a misread date is usually an earlier one. The date most captures report
+  // wins; ties go to the earliest. Notes come only from that version's own entries.
+  const seen = new Map<string, { dates: Map<string, number>; notes?: string; snap: StoreSnapshot }>();
   for (const s of snaps) {
     for (const v of s.versions) {
-      const seen = versions.get(v.version);
-      if (!seen || v.date < seen.date) {
-        versions.set(v.version, { date: v.date, notes: v.notes ?? seen?.notes, snap: s });
-      } else if (!seen.notes && v.notes) {
-        seen.notes = v.notes;
-      }
+      const entry: { dates: Map<string, number>; notes?: string; snap: StoreSnapshot } =
+        seen.get(v.version) ?? { dates: new Map(), snap: s };
+      entry.dates.set(v.date, (entry.dates.get(v.date) ?? 0) + 1);
+      entry.notes ??= v.notes;
+      seen.set(v.version, entry);
     }
   }
+  const versions = new Map<string, { date: string; notes?: string; snap: StoreSnapshot }>();
+  for (const [version, e] of seen) {
+    const date = [...e.dates].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+    versions.set(version, { date, notes: e.notes, snap: e.snap });
+  }
+
+  // A stock line this app repeats on three or more versions is its template, whatever it says.
+  const firstSentence = (n: string) => n.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").slice(0, 60);
+  const repeats = new Map<string, number>();
+  for (const { notes } of versions.values()) if (notes) repeats.set(firstSentence(notes), (repeats.get(firstSentence(notes)) ?? 0) + 1);
+  const isTemplate = (n: string | undefined) => n !== undefined && (repeats.get(firstSentence(n)) ?? 0) >= 3;
+
+  // Version shape is a signal only when the app uses it as one. A team that bumps the minor version
+  // every week makes every release look like a feature; then the notes have to decide.
+  const all = [...versions.keys()];
+  const shapeSaysNothing = all.length >= 10 && all.filter(isFeatureRelease).length / all.length > 0.6;
 
   for (const [version, { date, notes, snap }] of versions) {
-    if (!isFeatureRelease(version)) continue;
+    const said = notes && !isTemplate(notes) ? notes : undefined;
+    if (shapeSaysNothing ? !said : !isFeatureRelease(version)) continue;
     events.push({
       ...base(snap), date, kind: "product_change",
       // Apple's own release date, not a capture date — this one is exact.
       date_exact: true,
       // What shipped, where Apple's notes say something beyond "bug fixes".
-      title: notes ? `Version ${version}: ${notes}` : `Version ${version} released`,
+      title: said ? `Version ${version}: ${said}` : `Version ${version} released`,
     });
   }
 
@@ -528,7 +608,7 @@ export const appstore: Source = {
       }
 
       metrics.sort((a, b) => a.date.localeCompare(b.date));
-      const { events, totalVersions } = deriveEvents(snaps, app.founder);
+      const { events, totalVersions } = deriveEvents(snaps, app.developer ?? app.founder);
 
       const shipped = events.filter((e) => e.title.startsWith("Version")).length;
       const note =

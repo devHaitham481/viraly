@@ -1,0 +1,3022 @@
+{
+  "version": 1,
+  "as_of": "2026-09-11",
+  "app": {
+    "name": "HabitKit",
+    "domain": "habitkit.app",
+    "ios_id": "6443918070",
+    "play_id": "com.roehl.habitkit",
+    "founder": "Sebastian Roehl",
+    "founder_source": "itunes",
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/63/60/14/63601478-42a0-cf67-a82e-bff1531be47c/NewAppIcon-0-0-1x_U007ephone-0-1-sRGB-85-220.png/100x100bb.jpg",
+    "store_url": "https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+    "handles": {}
+  },
+  "answer": {
+    "shape": "16 months in public before launch. Slow for a year, then 8× faster.",
+    "coincided": "Ratings grew faster right after 2 of the 5 moves we could check: a blog post in Oct 2024 and a release in Nov 2024.",
+    "unseen": "We could check 5 of 27 moves against growth; the rest had no snapshot close enough. 15 channels can't be seen from public data, including short videos, paid UGC creators and Meta ads. We didn't check founder's audience and Reddit this time. We only partly checked word of mouth and Product Hunt / Show HN."
+  },
+  "playbook": [
+    {
+      "channel": "seo_content",
+      "label": "Blog and SEO content",
+      "theirs": 6,
+      "world": 0,
+      "first": "2024-06-14",
+      "last": "2024-10-29",
+      "verdicts": {
+        "accelerated": 1,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 3
+      },
+      "shared": 0,
+      "presence": 0.1,
+      "looked": "yes",
+      "unseen": [],
+      "group": "pickup"
+    },
+    {
+      "channel": "product",
+      "label": "Product releases",
+      "theirs": 17,
+      "world": 0,
+      "first": "2021-08-15",
+      "last": "2026-09-07",
+      "verdicts": {
+        "accelerated": 1,
+        "steady": 0,
+        "slowed": 1,
+        "unknown": 14
+      },
+      "shared": 1,
+      "presence": 0.4,
+      "looked": "yes",
+      "unseen": [],
+      "group": "measured"
+    },
+    {
+      "channel": "app_store_seo",
+      "label": "App Store SEO",
+      "theirs": 5,
+      "world": 0,
+      "first": "2022-11-26",
+      "last": "2024-02-26",
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 1,
+        "slowed": 0,
+        "unknown": 3
+      },
+      "shared": 0,
+      "presence": 0.15,
+      "looked": "yes",
+      "unseen": [],
+      "group": "measured"
+    },
+    {
+      "channel": "press",
+      "label": "Podcasts and press",
+      "theirs": 1,
+      "world": 4,
+      "first": "2023-02-05",
+      "last": "2026-01-28",
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 1,
+        "slowed": 1,
+        "unknown": 2
+      },
+      "shared": 1,
+      "presence": 0.2,
+      "looked": "yes",
+      "unseen": [],
+      "group": "measured"
+    },
+    {
+      "channel": "word_of_mouth",
+      "label": "Word of mouth",
+      "theirs": 0,
+      "world": 1,
+      "first": "2024-03-17",
+      "last": "2024-03-17",
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 1
+      },
+      "shared": 0,
+      "presence": 0.05,
+      "looked": "partial",
+      "unseen": [
+        {
+          "source": "reddit",
+          "why": "no collector yet"
+        }
+      ],
+      "group": "unmeasured"
+    },
+    {
+      "channel": "pricing",
+      "label": "Pricing and paywall",
+      "theirs": 4,
+      "world": 0,
+      "first": "2024-02-26",
+      "last": "2024-08-26",
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 2
+      },
+      "shared": 0,
+      "presence": 0.1,
+      "looked": "yes",
+      "unseen": [],
+      "group": "unmeasured"
+    },
+    {
+      "channel": "positioning",
+      "label": "Landing-page message",
+      "theirs": 5,
+      "world": 0,
+      "first": "2021-08-15",
+      "last": "2026-09-05",
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 5
+      },
+      "shared": 0,
+      "presence": 0.2,
+      "looked": "yes",
+      "unseen": [],
+      "group": "unmeasured"
+    },
+    {
+      "channel": "programmatic_seo",
+      "label": "Programmatic SEO",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "yes",
+      "unseen": [],
+      "group": "nothing_found"
+    },
+    {
+      "channel": "affiliates",
+      "label": "Affiliates and referrals",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "yes",
+      "unseen": [],
+      "group": "nothing_found"
+    },
+    {
+      "channel": "launch_sites",
+      "label": "Product Hunt / Show HN",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "partial",
+      "unseen": [
+        {
+          "source": "producthunt",
+          "why": "no collector yet"
+        }
+      ],
+      "group": "nothing_found"
+    },
+    {
+      "channel": "free_tools",
+      "label": "Free tools",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "youtube",
+      "label": "YouTube",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "short_videos",
+      "label": "Short videos",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "ai_answers",
+      "label": "ChatGPT answers",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "founder_audience",
+      "label": "Founder's audience",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [
+        {
+          "source": "github",
+          "why": "blocked: missing github handle"
+        }
+      ],
+      "group": "not_looked"
+    },
+    {
+      "channel": "paid_creators",
+      "label": "Paid UGC creators",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "influencers",
+      "label": "Influencer deals",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "partnerships",
+      "label": "Partnerships",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "meta_ads",
+      "label": "Meta ads",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "tiktok_ads",
+      "label": "TikTok ads",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "search_ads",
+      "label": "Google / Apple search ads",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "other_ads",
+      "label": "Other paid ads",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "reddit",
+      "label": "Reddit",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [
+        {
+          "source": "reddit",
+          "why": "no collector yet"
+        }
+      ],
+      "group": "not_looked"
+    },
+    {
+      "channel": "communities",
+      "label": "Communities",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "email_list",
+      "label": "Email list",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "outreach",
+      "label": "Cold outreach",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    },
+    {
+      "channel": "marketplaces",
+      "label": "Platform app stores",
+      "theirs": 0,
+      "world": 0,
+      "first": null,
+      "last": null,
+      "verdicts": {
+        "accelerated": 0,
+        "steady": 0,
+        "slowed": 0,
+        "unknown": 0
+      },
+      "shared": 0,
+      "presence": 0,
+      "looked": "no",
+      "unseen": [],
+      "group": "not_looked"
+    }
+  ],
+  "basis": "The line is App Store ratings: 21 snapshots, about 6 weeks apart, plus 11 Google Play install ranges. Ratings aren't users, but they rise with them.",
+  "moments": [
+    {
+      "date": "2022-11-26",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2022-11-26",
+          "kind": "launch",
+          "title": "iOS app released on the App Store",
+          "source": "itunes",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "url": "https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "number": null,
+          "date_exact": true
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20221129164616/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2022-11-27",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.0 released"
+        },
+        {
+          "date": "2022-12-07",
+          "kind": "product_change",
+          "title": "Positioning changed to: “Consistency Tracker The coolest way to track your habits and streaks Build new…”",
+          "source": "wayback",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/20221207061345/https://www.habitkit.app/",
+          "number": null,
+          "date_exact": false
+        }
+      ],
+      "impact": {
+        "ratings_at": 1,
+        "velocity_before": null,
+        "velocity_after": 8.4375,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2023-02-05",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2023-02-05",
+          "kind": "own_content",
+          "title": "Published a press kit",
+          "source": "structure",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/*/habitkit.app*",
+          "number": null,
+          "date_exact": false
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-02-18",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.3.0 released"
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-03-18",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.4.0 released"
+        }
+      ],
+      "impact": {
+        "ratings_at": 19,
+        "velocity_before": 8.4375,
+        "velocity_after": 4.468085106382978,
+        "verdict": "slowed"
+      }
+    },
+    {
+      "date": "2023-10-01",
+      "approximate": true,
+      "events": [
+        {
+          "date": "2023-10-01",
+          "kind": "product_change",
+          "title": "Positioning changed to: “The coolest way to track your habits and streaks Build new habits by tracking…”",
+          "source": "wayback",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/20231001074819/https://www.habitkit.app/",
+          "number": null,
+          "date_exact": false
+        }
+      ],
+      "impact": {
+        "ratings_at": null,
+        "velocity_before": null,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-08-26",
+      "approximate": true,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-08-26",
+          "kind": "product_change",
+          "date_exact": false,
+          "title": "Added plan: HabitKit Pro $1.99/month"
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-08-26",
+          "kind": "product_change",
+          "date_exact": false,
+          "title": "Added plan: HabitKit Pro $11.99/year"
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-08-26",
+          "kind": "product_change",
+          "date_exact": false,
+          "title": "Added plan: $29.99 lifetime"
+        }
+      ],
+      "impact": {
+        "ratings_at": 313,
+        "velocity_before": null,
+        "velocity_after": 20.96385542168675,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-10-29",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2024-10-29",
+          "kind": "own_content",
+          "title": "5 Habits to Boost Your 2025 Productivity · HabitKit Blog",
+          "source": "blog",
+          "by": "HabitKit",
+          "by_founder": true,
+          "url": "https://habitkit.app/blog/five-habits-productivity-2025",
+          "number": null,
+          "date_exact": true
+        }
+      ],
+      "impact": {
+        "ratings_at": 371,
+        "velocity_before": 18.837209302325583,
+        "velocity_after": 150.73170731707316,
+        "verdict": "accelerated"
+      }
+    },
+    {
+      "date": "2024-11-26",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20250116153240/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-11-26",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.10.0: Dashboard Customization: We've added a lot of new customization options to your dashboard."
+        }
+      ],
+      "impact": {
+        "ratings_at": 371,
+        "velocity_before": 20.96385542168675,
+        "velocity_after": 125.39999999999999,
+        "verdict": "accelerated"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "date": "2021-07-31",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2021-07-31",
+          "kind": "product_change",
+          "title": "Domain habitkit.app registered",
+          "source": "rdap",
+          "by": null,
+          "by_founder": true,
+          "url": "https://rdap.org/domain/habitkit.app",
+          "number": null,
+          "date_exact": true
+        }
+      ],
+      "impact": {
+        "ratings_at": null,
+        "velocity_before": null,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "background, not something they did"
+      }
+    },
+    {
+      "date": "2021-08-15",
+      "approximate": true,
+      "events": [
+        {
+          "date": "2021-08-15",
+          "kind": "product_change",
+          "title": "First archived: “Tracking simple and social Build up new habits. Share your progress. Gain…”",
+          "source": "wayback",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/20210815131021/https://habitkit.app/",
+          "number": null,
+          "date_exact": false
+        },
+        {
+          "date": "2021-08-15",
+          "kind": "product_change",
+          "title": "Published /sebsn — since removed (404 today)",
+          "source": "structure",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/*/habitkit.app/sebsn",
+          "number": null,
+          "date_exact": false
+        }
+      ],
+      "impact": {
+        "ratings_at": null,
+        "velocity_before": null,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2022-11-26",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2022-11-26",
+          "kind": "launch",
+          "title": "iOS app released on the App Store",
+          "source": "itunes",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "url": "https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "number": null,
+          "date_exact": true
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20221129164616/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2022-11-27",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.0 released"
+        },
+        {
+          "date": "2022-12-07",
+          "kind": "product_change",
+          "title": "Positioning changed to: “Consistency Tracker The coolest way to track your habits and streaks Build new…”",
+          "source": "wayback",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/20221207061345/https://www.habitkit.app/",
+          "number": null,
+          "date_exact": false
+        }
+      ],
+      "impact": {
+        "ratings_at": 1,
+        "velocity_before": null,
+        "velocity_after": 8.4375,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2022-12-18",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20230201130835/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2022-12-18",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.1.0 released"
+        }
+      ],
+      "impact": {
+        "ratings_at": 1,
+        "velocity_before": null,
+        "velocity_after": 3.4426229508196724,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2023-01-21",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20230201130835/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-01-21",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.2.0: This version adds support for Home Screen Widgets."
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20230201130835/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-02-01",
+          "kind": "aso",
+          "date_exact": false,
+          "title": "App Store description rewritten"
+        }
+      ],
+      "impact": {
+        "ratings_at": 19,
+        "velocity_before": null,
+        "velocity_after": 3.888888888888889,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2023-02-05",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2023-02-05",
+          "kind": "own_content",
+          "title": "Published a press kit",
+          "source": "structure",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/*/habitkit.app*",
+          "number": null,
+          "date_exact": false
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-02-18",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.3.0 released"
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-03-18",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.4.0 released"
+        }
+      ],
+      "impact": {
+        "ratings_at": 19,
+        "velocity_before": 8.4375,
+        "velocity_after": 4.468085106382978,
+        "verdict": "slowed"
+      }
+    },
+    {
+      "date": "2023-04-03",
+      "approximate": true,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-04-03",
+          "kind": "aso",
+          "date_exact": false,
+          "title": "App Store subtitle changed to “Consistency & Streaks”"
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-04-03",
+          "kind": "aso",
+          "date_exact": false,
+          "title": "App Store description rewritten"
+        }
+      ],
+      "impact": {
+        "ratings_at": 26,
+        "velocity_before": 3.4426229508196724,
+        "velocity_after": 4.468085106382978,
+        "verdict": "steady"
+      }
+    },
+    {
+      "date": "2023-06-02",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-06-02",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.5.0 released"
+        }
+      ],
+      "impact": {
+        "ratings_at": 33,
+        "velocity_before": 4.468085106382978,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2023-10-01",
+      "approximate": true,
+      "events": [
+        {
+          "date": "2023-10-01",
+          "kind": "product_change",
+          "title": "Positioning changed to: “The coolest way to track your habits and streaks Build new habits by tracking…”",
+          "source": "wayback",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/20231001074819/https://www.habitkit.app/",
+          "number": null,
+          "date_exact": false
+        }
+      ],
+      "impact": {
+        "ratings_at": null,
+        "velocity_before": null,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2023-11-24",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2023-11-24",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.6.0 released"
+        }
+      ],
+      "impact": {
+        "ratings_at": 184,
+        "velocity_before": null,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-02-26",
+      "approximate": true,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-02-26",
+          "kind": "product_change",
+          "date_exact": false,
+          "title": "Freemium — 3 plans: $0.99/month, $5.99/year, $14.99 lifetime"
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-02-26",
+          "kind": "aso",
+          "date_exact": false,
+          "title": "App Store subtitle changed to “Streaks & Accountability”"
+        }
+      ],
+      "impact": {
+        "ratings_at": 184,
+        "velocity_before": null,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-03-17",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2024-03-17",
+          "kind": "mention",
+          "title": "Build habits by tracking progress in tile-based grid charts",
+          "source": "hackernews",
+          "by": "charlesvien",
+          "by_founder": false,
+          "url": "https://news.ycombinator.com/item?id=39738043",
+          "number": 2,
+          "date_exact": true
+        }
+      ],
+      "impact": {
+        "ratings_at": 184,
+        "velocity_before": null,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-06-10",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-06-10",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.7.0: We upgraded the widgets of the app and added interactivity."
+        },
+        {
+          "date": "2024-06-14",
+          "kind": "product_change",
+          "title": "Positioning changed to: “Change Your Life One Habit at a Time Track your habits with ease and view your…”",
+          "source": "wayback",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/20240614081836/https://www.habitkit.app/",
+          "number": null,
+          "date_exact": false
+        },
+        {
+          "date": "2024-06-14",
+          "kind": "own_content",
+          "title": "Published a public changelog",
+          "source": "structure",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/*/habitkit.app*",
+          "number": null,
+          "date_exact": false
+        }
+      ],
+      "impact": {
+        "ratings_at": 313,
+        "velocity_before": null,
+        "velocity_after": 18.837209302325583,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-06-26",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2024-06-26",
+          "kind": "earned_media",
+          "title": "Sub Club by RevenueCat: From Corporate Web Developer to Full-Time Indie Hacker — Sebastian Röhl, HabitKit",
+          "source": "podcast",
+          "by": "Sub Club by RevenueCat",
+          "by_founder": false,
+          "url": "https://podcasts.apple.com/us/podcast/from-corporate-web-developer-to-full-time-indie-hacker/id1538057974?i=1000660291605&uo=4",
+          "number": null,
+          "date_exact": true
+        },
+        {
+          "date": "2024-07-10",
+          "kind": "earned_media",
+          "title": "Ship Fam - Indie Enterpeneurship, App Dev, Flutter and more!: Interview With Sebastian, the Indie Hacker Behind HabitKit!",
+          "source": "podcast",
+          "by": "Ship Fam - Indie Enterpeneurship, App Dev, Flutter and more!",
+          "by_founder": false,
+          "url": "https://podcasts.apple.com/us/podcast/interview-with-sebastian-the-indie-hacker-behind-habitkit/id1735732689?i=1000661831991&uo=4",
+          "number": null,
+          "date_exact": true
+        }
+      ],
+      "impact": {
+        "ratings_at": 313,
+        "velocity_before": null,
+        "velocity_after": 18.837209302325583,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-07-12",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-07-12",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.8.0: Discover new, dynamic ways to navigate your HabitKit dashboard."
+        },
+        {
+          "date": "2024-07-23",
+          "kind": "own_content",
+          "title": "Boost Your Habit Tracking with HabitKit Widgets on iOS · HabitKit Blog",
+          "source": "blog",
+          "by": "HabitKit",
+          "by_founder": true,
+          "url": "https://habitkit.app/blog/ios-home-screen-widgets-habit-tracker",
+          "number": null,
+          "date_exact": true
+        },
+        {
+          "date": "2024-07-24",
+          "kind": "own_content",
+          "title": "From Couch to Marathon: How a Simple Habit Tracker Transformed My Fitness Journey…",
+          "source": "blog",
+          "by": "HabitKit",
+          "by_founder": true,
+          "url": "https://habitkit.app/blog/marathon-habit-tracking",
+          "number": null,
+          "date_exact": true
+        },
+        {
+          "date": "2024-07-25",
+          "kind": "own_content",
+          "title": "Supercharge Your Habit Tracking with HabitKit and iOS Shortcuts · HabitKit Blog",
+          "source": "blog",
+          "by": "HabitKit",
+          "by_founder": true,
+          "url": "https://habitkit.app/blog/ios-shortcuts-habit-tracker",
+          "number": null,
+          "date_exact": true
+        }
+      ],
+      "impact": {
+        "ratings_at": 313,
+        "velocity_before": null,
+        "velocity_after": 18.837209302325583,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-08-09",
+      "approximate": true,
+      "events": [
+        {
+          "date": "2024-08-09",
+          "kind": "own_content",
+          "title": "Started publishing content (5 pages archived)",
+          "source": "structure",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/*/habitkit.app*",
+          "number": null,
+          "date_exact": false
+        }
+      ],
+      "impact": {
+        "ratings_at": 313,
+        "velocity_before": null,
+        "velocity_after": 20.96385542168675,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-08-26",
+      "approximate": true,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-08-26",
+          "kind": "product_change",
+          "date_exact": false,
+          "title": "Added plan: HabitKit Pro $1.99/month"
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-08-26",
+          "kind": "product_change",
+          "date_exact": false,
+          "title": "Added plan: HabitKit Pro $11.99/year"
+        },
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-08-26",
+          "kind": "product_change",
+          "date_exact": false,
+          "title": "Added plan: $29.99 lifetime"
+        }
+      ],
+      "impact": {
+        "ratings_at": 313,
+        "velocity_before": null,
+        "velocity_after": 20.96385542168675,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-09-16",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20241008115019/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-09-16",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.9.0: Introducing Categories: Elevate your habit organization with our new category feature."
+        }
+      ],
+      "impact": {
+        "ratings_at": 313,
+        "velocity_before": null,
+        "velocity_after": 23.25,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2024-10-29",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2024-10-29",
+          "kind": "own_content",
+          "title": "5 Habits to Boost Your 2025 Productivity · HabitKit Blog",
+          "source": "blog",
+          "by": "HabitKit",
+          "by_founder": true,
+          "url": "https://habitkit.app/blog/five-habits-productivity-2025",
+          "number": null,
+          "date_exact": true
+        }
+      ],
+      "impact": {
+        "ratings_at": 371,
+        "velocity_before": 18.837209302325583,
+        "velocity_after": 150.73170731707316,
+        "verdict": "accelerated"
+      }
+    },
+    {
+      "date": "2024-11-26",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20250116153240/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2024-11-26",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.10.0: Dashboard Customization: We've added a lot of new customization options to your dashboard."
+        }
+      ],
+      "impact": {
+        "ratings_at": 371,
+        "velocity_before": 20.96385542168675,
+        "velocity_after": 125.39999999999999,
+        "verdict": "accelerated"
+      }
+    },
+    {
+      "date": "2025-04-02",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2025-04-02",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.11.0: Track Without Limits: Your habits are now more flexible than ever with unlimited tracking…"
+        }
+      ],
+      "impact": {
+        "ratings_at": 913,
+        "velocity_before": 100.8,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2025-04-29",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2025-04-29",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.12.0: Emoji Support: Make your habits more personal and meaningful with our new emoji support."
+        }
+      ],
+      "impact": {
+        "ratings_at": 913,
+        "velocity_before": 100.8,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2025-06-16",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2025-06-16",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.13.0: New Habit Detail View & Improvements: Fresh Habit Details - Redesigned habit detail view with…"
+        }
+      ],
+      "impact": {
+        "ratings_at": 913,
+        "velocity_before": 51.6,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2025-08-18",
+      "approximate": false,
+      "events": [
+        {
+          "source": "appstore",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "number": null,
+          "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "date": "2025-08-18",
+          "kind": "product_change",
+          "date_exact": true,
+          "title": "Version 1.14.0 released"
+        }
+      ],
+      "impact": {
+        "ratings_at": 1359,
+        "velocity_before": null,
+        "velocity_after": 83.02325581395348,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2025-10-16",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2025-10-16",
+          "kind": "earned_media",
+          "title": "Happy Bootstrapping - Der Podcast für Gründer:innen und Bootstrapper: Von 5.000 auf 30.000 Dollar MRR - Sebastian von HabitKit zurück nach 2 Jahren (#143)",
+          "source": "podcast",
+          "by": "Happy Bootstrapping - Der Podcast für Gründer:innen und Bootstrapper",
+          "by_founder": false,
+          "url": "https://podcasts.apple.com/us/podcast/von-5-000-auf-30-000-dollar-mrr-sebastian-von-habitkit/id1659211463?i=1000732085363&uo=4",
+          "number": null,
+          "date_exact": true
+        }
+      ],
+      "impact": {
+        "ratings_at": 1359,
+        "velocity_before": null,
+        "velocity_after": 106.43835616438356,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    },
+    {
+      "date": "2026-01-28",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2026-01-28",
+          "kind": "earned_media",
+          "title": "Launched: 84: HabitKit – Sebastian Röhl",
+          "source": "podcast",
+          "by": "Launched",
+          "by_founder": false,
+          "url": "https://podcasts.apple.com/us/podcast/84-habitkit-sebastian-r%C3%B6hl/id1491582246?i=1000746987813&uo=4",
+          "number": null,
+          "date_exact": true
+        }
+      ],
+      "impact": {
+        "ratings_at": 1737,
+        "velocity_before": 83.02325581395348,
+        "velocity_after": 86.08695652173913,
+        "verdict": "steady"
+      }
+    },
+    {
+      "date": "2026-09-05",
+      "approximate": false,
+      "events": [
+        {
+          "date": "2026-09-05",
+          "kind": "product_change",
+          "title": "Positioning changed to: “HabitKit · The Habit Tracker You Can Actually See”",
+          "source": "wayback",
+          "by": null,
+          "by_founder": true,
+          "url": "https://web.archive.org/web/20260905142804/https://habitkit.app/",
+          "number": null,
+          "date_exact": false
+        },
+        {
+          "date": "2026-09-07",
+          "kind": "product_change",
+          "title": "Version 1.17.2 released",
+          "source": "itunes",
+          "by": "Sebastian Roehl",
+          "by_founder": true,
+          "url": "https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+          "number": null,
+          "date_exact": true
+        }
+      ],
+      "impact": {
+        "ratings_at": 2385,
+        "velocity_before": 95.4,
+        "velocity_after": null,
+        "verdict": "unknown",
+        "reason": "no snapshot within 4 months on both sides"
+      }
+    }
+  ],
+  "events": [
+    {
+      "date": "2021-07-31",
+      "kind": "product_change",
+      "title": "Domain habitkit.app registered",
+      "source": "rdap",
+      "by": null,
+      "by_founder": true,
+      "url": "https://rdap.org/domain/habitkit.app",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "date": "2021-08-15",
+      "kind": "product_change",
+      "title": "First archived: “Tracking simple and social Build up new habits. Share your progress. Gain…”",
+      "source": "wayback",
+      "by": null,
+      "by_founder": true,
+      "url": "https://web.archive.org/web/20210815131021/https://habitkit.app/",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "date": "2021-08-15",
+      "kind": "product_change",
+      "title": "Published /sebsn — since removed (404 today)",
+      "source": "structure",
+      "by": null,
+      "by_founder": true,
+      "url": "https://web.archive.org/web/*/habitkit.app/sebsn",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "date": "2022-11-26",
+      "kind": "launch",
+      "title": "iOS app released on the App Store",
+      "source": "itunes",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "url": "https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20221129164616/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2022-11-27",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.0 released"
+    },
+    {
+      "date": "2022-12-07",
+      "kind": "product_change",
+      "title": "Positioning changed to: “Consistency Tracker The coolest way to track your habits and streaks Build new…”",
+      "source": "wayback",
+      "by": null,
+      "by_founder": true,
+      "url": "https://web.archive.org/web/20221207061345/https://www.habitkit.app/",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20230201130835/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2022-12-18",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.1.0 released"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20230201130835/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2023-01-21",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.2.0: This version adds support for Home Screen Widgets."
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20230201130835/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2023-02-01",
+      "kind": "aso",
+      "date_exact": false,
+      "title": "App Store description rewritten"
+    },
+    {
+      "date": "2023-02-05",
+      "kind": "own_content",
+      "title": "Published a press kit",
+      "source": "structure",
+      "by": null,
+      "by_founder": true,
+      "url": "https://web.archive.org/web/*/habitkit.app*",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2023-02-18",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.3.0 released"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2023-03-18",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.4.0 released"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2023-04-03",
+      "kind": "aso",
+      "date_exact": false,
+      "title": "App Store subtitle changed to “Consistency & Streaks”"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2023-04-03",
+      "kind": "aso",
+      "date_exact": false,
+      "title": "App Store description rewritten"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2023-06-02",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.5.0 released"
+    },
+    {
+      "date": "2023-10-01",
+      "kind": "product_change",
+      "title": "Positioning changed to: “The coolest way to track your habits and streaks Build new habits by tracking…”",
+      "source": "wayback",
+      "by": null,
+      "by_founder": true,
+      "url": "https://web.archive.org/web/20231001074819/https://www.habitkit.app/",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2023-11-24",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.6.0 released"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-02-26",
+      "kind": "product_change",
+      "date_exact": false,
+      "title": "Freemium — 3 plans: $0.99/month, $5.99/year, $14.99 lifetime"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-02-26",
+      "kind": "aso",
+      "date_exact": false,
+      "title": "App Store subtitle changed to “Streaks & Accountability”"
+    },
+    {
+      "date": "2024-03-17",
+      "kind": "mention",
+      "title": "Build habits by tracking progress in tile-based grid charts",
+      "source": "hackernews",
+      "by": "charlesvien",
+      "by_founder": false,
+      "url": "https://news.ycombinator.com/item?id=39738043",
+      "number": 2,
+      "date_exact": true
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-06-10",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.7.0: We upgraded the widgets of the app and added interactivity."
+    },
+    {
+      "date": "2024-06-14",
+      "kind": "product_change",
+      "title": "Positioning changed to: “Change Your Life One Habit at a Time Track your habits with ease and view your…”",
+      "source": "wayback",
+      "by": null,
+      "by_founder": true,
+      "url": "https://web.archive.org/web/20240614081836/https://www.habitkit.app/",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "date": "2024-06-14",
+      "kind": "own_content",
+      "title": "Published a public changelog",
+      "source": "structure",
+      "by": null,
+      "by_founder": true,
+      "url": "https://web.archive.org/web/*/habitkit.app*",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "date": "2024-06-26",
+      "kind": "earned_media",
+      "title": "Sub Club by RevenueCat: From Corporate Web Developer to Full-Time Indie Hacker — Sebastian Röhl, HabitKit",
+      "source": "podcast",
+      "by": "Sub Club by RevenueCat",
+      "by_founder": false,
+      "url": "https://podcasts.apple.com/us/podcast/from-corporate-web-developer-to-full-time-indie-hacker/id1538057974?i=1000660291605&uo=4",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "date": "2024-07-10",
+      "kind": "earned_media",
+      "title": "Ship Fam - Indie Enterpeneurship, App Dev, Flutter and more!: Interview With Sebastian, the Indie Hacker Behind HabitKit!",
+      "source": "podcast",
+      "by": "Ship Fam - Indie Enterpeneurship, App Dev, Flutter and more!",
+      "by_founder": false,
+      "url": "https://podcasts.apple.com/us/podcast/interview-with-sebastian-the-indie-hacker-behind-habitkit/id1735732689?i=1000661831991&uo=4",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-07-12",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.8.0: Discover new, dynamic ways to navigate your HabitKit dashboard."
+    },
+    {
+      "date": "2024-07-23",
+      "kind": "own_content",
+      "title": "Boost Your Habit Tracking with HabitKit Widgets on iOS · HabitKit Blog",
+      "source": "blog",
+      "by": "HabitKit",
+      "by_founder": true,
+      "url": "https://habitkit.app/blog/ios-home-screen-widgets-habit-tracker",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "date": "2024-07-24",
+      "kind": "own_content",
+      "title": "From Couch to Marathon: How a Simple Habit Tracker Transformed My Fitness Journey…",
+      "source": "blog",
+      "by": "HabitKit",
+      "by_founder": true,
+      "url": "https://habitkit.app/blog/marathon-habit-tracking",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "date": "2024-07-25",
+      "kind": "own_content",
+      "title": "Supercharge Your Habit Tracking with HabitKit and iOS Shortcuts · HabitKit Blog",
+      "source": "blog",
+      "by": "HabitKit",
+      "by_founder": true,
+      "url": "https://habitkit.app/blog/ios-shortcuts-habit-tracker",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "date": "2024-08-09",
+      "kind": "own_content",
+      "title": "Started publishing content (5 pages archived)",
+      "source": "structure",
+      "by": null,
+      "by_founder": true,
+      "url": "https://web.archive.org/web/*/habitkit.app*",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-08-26",
+      "kind": "product_change",
+      "date_exact": false,
+      "title": "Added plan: HabitKit Pro $1.99/month"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-08-26",
+      "kind": "product_change",
+      "date_exact": false,
+      "title": "Added plan: HabitKit Pro $11.99/year"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-08-26",
+      "kind": "product_change",
+      "date_exact": false,
+      "title": "Added plan: $29.99 lifetime"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20241008115019/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-09-16",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.9.0: Introducing Categories: Elevate your habit organization with our new category feature."
+    },
+    {
+      "date": "2024-10-29",
+      "kind": "own_content",
+      "title": "5 Habits to Boost Your 2025 Productivity · HabitKit Blog",
+      "source": "blog",
+      "by": "HabitKit",
+      "by_founder": true,
+      "url": "https://habitkit.app/blog/five-habits-productivity-2025",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20250116153240/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-11-26",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.10.0: Dashboard Customization: We've added a lot of new customization options to your dashboard."
+    },
+    {
+      "date": "2024-12-20",
+      "kind": "product_change",
+      "title": "Play installs passed 100,000+",
+      "source": "playstore",
+      "by": null,
+      "by_founder": false,
+      "url": "https://web.archive.org/web/20241220190242/https://play.google.com/store/apps/details?id=com.roehl.habitkit",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2025-04-02",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.11.0: Track Without Limits: Your habits are now more flexible than ever with unlimited tracking…"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2025-04-29",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.12.0: Emoji Support: Make your habits more personal and meaningful with our new emoji support."
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2025-06-16",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.13.0: New Habit Detail View & Improvements: Fresh Habit Details - Redesigned habit detail view with…"
+    },
+    {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2025-08-18",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.14.0 released"
+    },
+    {
+      "date": "2025-09-19",
+      "kind": "product_change",
+      "title": "Play installs passed 500,000+",
+      "source": "playstore",
+      "by": null,
+      "by_founder": false,
+      "url": "https://web.archive.org/web/20250919170450/https://play.google.com/store/apps/details?id=com.roehl.habitkit",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "date": "2025-10-16",
+      "kind": "earned_media",
+      "title": "Happy Bootstrapping - Der Podcast für Gründer:innen und Bootstrapper: Von 5.000 auf 30.000 Dollar MRR - Sebastian von HabitKit zurück nach 2 Jahren (#143)",
+      "source": "podcast",
+      "by": "Happy Bootstrapping - Der Podcast für Gründer:innen und Bootstrapper",
+      "by_founder": false,
+      "url": "https://podcasts.apple.com/us/podcast/von-5-000-auf-30-000-dollar-mrr-sebastian-von-habitkit/id1659211463?i=1000732085363&uo=4",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "date": "2026-01-28",
+      "kind": "earned_media",
+      "title": "Launched: 84: HabitKit – Sebastian Röhl",
+      "source": "podcast",
+      "by": "Launched",
+      "by_founder": false,
+      "url": "https://podcasts.apple.com/us/podcast/84-habitkit-sebastian-r%C3%B6hl/id1491582246?i=1000746987813&uo=4",
+      "number": null,
+      "date_exact": true
+    },
+    {
+      "date": "2026-09-05",
+      "kind": "product_change",
+      "title": "Positioning changed to: “HabitKit · The Habit Tracker You Can Actually See”",
+      "source": "wayback",
+      "by": null,
+      "by_founder": true,
+      "url": "https://web.archive.org/web/20260905142804/https://habitkit.app/",
+      "number": null,
+      "date_exact": false
+    },
+    {
+      "date": "2026-09-07",
+      "kind": "product_change",
+      "title": "Version 1.17.2 released",
+      "source": "itunes",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "url": "https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "number": null,
+      "date_exact": true
+    }
+  ],
+  "metrics": [
+    {
+      "date": "2021-08-15",
+      "metric": "site_pages",
+      "value": 1,
+      "url": "https://web.archive.org/web/*/habitkit.app*"
+    },
+    {
+      "date": "2022-11-29",
+      "metric": "ios_rating_count",
+      "value": 1,
+      "url": "https://web.archive.org/web/20221129164616/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2022-11-29",
+      "metric": "ios_rating_avg",
+      "value": 5,
+      "url": "https://web.archive.org/web/20221129164616/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2022-12-08",
+      "metric": "site_pages",
+      "value": 3,
+      "url": "https://web.archive.org/web/*/habitkit.app*"
+    },
+    {
+      "date": "2022-12-08",
+      "metric": "play_installs",
+      "value": "100+",
+      "url": "https://web.archive.org/web/20221208103810/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2023-02-01",
+      "metric": "ios_rating_count",
+      "value": 19,
+      "url": "https://web.archive.org/web/20230201130835/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2023-02-01",
+      "metric": "ios_rating_avg",
+      "value": 5,
+      "url": "https://web.archive.org/web/20230201130835/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2023-04-03",
+      "metric": "ios_rating_count",
+      "value": 26,
+      "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2023-04-03",
+      "metric": "ios_rating_avg",
+      "value": 5,
+      "url": "https://web.archive.org/web/20230403170357/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2023-05-20",
+      "metric": "ios_rating_count",
+      "value": 33,
+      "url": "https://web.archive.org/web/20230520015110/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2023-05-20",
+      "metric": "ios_rating_avg",
+      "value": 5,
+      "url": "https://web.archive.org/web/20230520015110/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2023-12-14",
+      "metric": "site_pages",
+      "value": 5,
+      "url": "https://web.archive.org/web/*/habitkit.app*"
+    },
+    {
+      "date": "2024-02-26",
+      "metric": "ios_rating_count",
+      "value": 184,
+      "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-02-26",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-02-26",
+      "metric": "ios_price_month",
+      "value": 0.99,
+      "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-02-26",
+      "metric": "ios_price_year",
+      "value": 5.99,
+      "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-02-26",
+      "metric": "ios_price_lifetime",
+      "value": 14.99,
+      "url": "https://web.archive.org/web/20240226195309/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-06-14",
+      "metric": "site_pages",
+      "value": 6,
+      "url": "https://web.archive.org/web/*/habitkit.app*"
+    },
+    {
+      "date": "2024-08-09",
+      "metric": "site_pages",
+      "value": 7,
+      "url": "https://web.archive.org/web/*/habitkit.app*"
+    },
+    {
+      "date": "2024-08-26",
+      "metric": "ios_rating_count",
+      "value": 313,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-08-26",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-08-26",
+      "metric": "ios_price_month",
+      "value": 0.99,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-08-26",
+      "metric": "ios_price_year",
+      "value": 5.99,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-08-26",
+      "metric": "ios_price_lifetime",
+      "value": 14.99,
+      "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-09-18",
+      "metric": "site_pages",
+      "value": 9,
+      "url": "https://web.archive.org/web/*/habitkit.app*"
+    },
+    {
+      "date": "2024-10-08",
+      "metric": "ios_rating_count",
+      "value": 340,
+      "url": "https://web.archive.org/web/20241008115019/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-10-08",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20241008115019/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-10-08",
+      "metric": "ios_price_month",
+      "value": 0.99,
+      "url": "https://web.archive.org/web/20241008115019/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-10-08",
+      "metric": "ios_price_year",
+      "value": 5.99,
+      "url": "https://web.archive.org/web/20241008115019/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-10-08",
+      "metric": "ios_price_lifetime",
+      "value": 14.99,
+      "url": "https://web.archive.org/web/20241008115019/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-10-15",
+      "metric": "site_pages",
+      "value": 10,
+      "url": "https://web.archive.org/web/*/habitkit.app*"
+    },
+    {
+      "date": "2024-11-11",
+      "metric": "site_pages",
+      "value": 11,
+      "url": "https://web.archive.org/web/*/habitkit.app*"
+    },
+    {
+      "date": "2024-11-17",
+      "metric": "ios_rating_count",
+      "value": 371,
+      "url": "https://web.archive.org/web/20241117164641/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-11-17",
+      "metric": "ios_rating_avg",
+      "value": 4.8,
+      "url": "https://web.archive.org/web/20241117164641/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-11-17",
+      "metric": "ios_price_month",
+      "value": 0.99,
+      "url": "https://web.archive.org/web/20241117164641/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-11-17",
+      "metric": "ios_price_year",
+      "value": 5.99,
+      "url": "https://web.archive.org/web/20241117164641/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-11-17",
+      "metric": "ios_price_lifetime",
+      "value": 14.99,
+      "url": "https://web.archive.org/web/20241117164641/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2024-12-20",
+      "metric": "play_installs",
+      "value": "100,000+",
+      "url": "https://web.archive.org/web/20241220190242/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2024-12-20",
+      "metric": "play_rating_count",
+      "value": 5470,
+      "url": "https://web.archive.org/web/20241220190242/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-01-16",
+      "metric": "ios_rating_count",
+      "value": 661,
+      "url": "https://web.archive.org/web/20250116153240/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-01-16",
+      "metric": "ios_rating_avg",
+      "value": 4.8,
+      "url": "https://web.archive.org/web/20250116153240/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-01-16",
+      "metric": "ios_price_month",
+      "value": 0.99,
+      "url": "https://web.archive.org/web/20250116153240/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-01-16",
+      "metric": "ios_price_year",
+      "value": 5.99,
+      "url": "https://web.archive.org/web/20250116153240/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-01-16",
+      "metric": "ios_price_lifetime",
+      "value": 14.99,
+      "url": "https://web.archive.org/web/20250116153240/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-01-25",
+      "metric": "play_installs",
+      "value": "100,000+",
+      "url": "https://web.archive.org/web/20250125113908/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-01-25",
+      "metric": "play_rating_count",
+      "value": 6160,
+      "url": "https://web.archive.org/web/20250125113908/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-02-02",
+      "metric": "play_installs",
+      "value": "100,000+",
+      "url": "https://web.archive.org/web/20250202095906/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-02-02",
+      "metric": "play_rating_count",
+      "value": 6270,
+      "url": "https://web.archive.org/web/20250202095906/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-02-07",
+      "metric": "ios_rating_count",
+      "value": 783,
+      "url": "https://web.archive.org/web/20250207170700/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-02-07",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20250207170700/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-02-07",
+      "metric": "ios_price_month",
+      "value": 0.99,
+      "url": "https://web.archive.org/web/20250207170700/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-02-07",
+      "metric": "ios_price_year",
+      "value": 5.99,
+      "url": "https://web.archive.org/web/20250207170700/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-02-07",
+      "metric": "ios_price_lifetime",
+      "value": 14.99,
+      "url": "https://web.archive.org/web/20250207170700/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-03-07",
+      "metric": "ios_rating_count",
+      "value": 870,
+      "url": "https://web.archive.org/web/20250307191530/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-03-07",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20250307191530/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-03-07",
+      "metric": "ios_price_month",
+      "value": 0.99,
+      "url": "https://web.archive.org/web/20250307191530/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-03-07",
+      "metric": "ios_price_year",
+      "value": 5.99,
+      "url": "https://web.archive.org/web/20250307191530/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-03-07",
+      "metric": "ios_price_lifetime",
+      "value": 14.99,
+      "url": "https://web.archive.org/web/20250307191530/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-04-01",
+      "metric": "ios_rating_count",
+      "value": 913,
+      "url": "https://web.archive.org/web/20250401001323/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-04-01",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20250401001323/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-04-01",
+      "metric": "ios_price_month",
+      "value": 0.99,
+      "url": "https://web.archive.org/web/20250401001323/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-04-01",
+      "metric": "ios_price_year",
+      "value": 5.99,
+      "url": "https://web.archive.org/web/20250401001323/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-04-01",
+      "metric": "ios_price_lifetime",
+      "value": 14.99,
+      "url": "https://web.archive.org/web/20250401001323/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-04-11",
+      "metric": "play_installs",
+      "value": "100,000+",
+      "url": "https://web.archive.org/web/20250411215115/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-04-11",
+      "metric": "play_rating_count",
+      "value": 7040,
+      "url": "https://web.archive.org/web/20250411215115/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-05-06",
+      "metric": "play_installs",
+      "value": "100,000+",
+      "url": "https://web.archive.org/web/20250506000123/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-05-06",
+      "metric": "play_rating_count",
+      "value": 7300,
+      "url": "https://web.archive.org/web/20250506000123/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-06-26",
+      "metric": "play_installs",
+      "value": "100,000+",
+      "url": "https://web.archive.org/web/20250626204825/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-06-26",
+      "metric": "play_rating_count",
+      "value": 7780,
+      "url": "https://web.archive.org/web/20250626204825/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-09-19",
+      "metric": "play_installs",
+      "value": "500,000+",
+      "url": "https://web.archive.org/web/20250919170450/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-09-19",
+      "metric": "play_rating_count",
+      "value": 8610,
+      "url": "https://web.archive.org/web/20250919170450/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-10-05",
+      "metric": "ios_rating_count",
+      "value": 1359,
+      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-10-05",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-10-05",
+      "metric": "ios_price_month",
+      "value": 0.99,
+      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-10-05",
+      "metric": "ios_price_year",
+      "value": 5.99,
+      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-10-05",
+      "metric": "ios_price_lifetime",
+      "value": 14.99,
+      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-10-09",
+      "metric": "play_installs",
+      "value": "500,000+",
+      "url": "https://web.archive.org/web/20251009103140/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-10-09",
+      "metric": "play_rating_count",
+      "value": 8770,
+      "url": "https://web.archive.org/web/20251009103140/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-11-04",
+      "metric": "play_installs",
+      "value": "500,000+",
+      "url": "https://web.archive.org/web/20251104082012/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-11-04",
+      "metric": "play_rating_count",
+      "value": 8950,
+      "url": "https://web.archive.org/web/20251104082012/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2025-11-17",
+      "metric": "ios_rating_count",
+      "value": 1478,
+      "url": "https://web.archive.org/web/20251117022841/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2025-11-17",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20251117022841/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-01-29",
+      "metric": "ios_rating_count",
+      "value": 1737,
+      "url": "https://web.archive.org/web/20260129081728/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-01-29",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20260129081728/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-02-15",
+      "metric": "play_installs",
+      "value": "500,000+",
+      "url": "https://web.archive.org/web/20260215215427/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2026-02-15",
+      "metric": "play_rating_count",
+      "value": 10100,
+      "url": "https://web.archive.org/web/20260215215427/https://play.google.com/store/apps/details?id=com.roehl.habitkit"
+    },
+    {
+      "date": "2026-04-18",
+      "metric": "ios_rating_count",
+      "value": 1974,
+      "url": "https://web.archive.org/web/20260418211839/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-04-18",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20260418211839/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-05-24",
+      "metric": "ios_rating_count",
+      "value": 2067,
+      "url": "https://web.archive.org/web/20260524003656/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-05-24",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20260524003656/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-06-24",
+      "metric": "ios_rating_count",
+      "value": 2184,
+      "url": "https://web.archive.org/web/20260624161047/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-06-24",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20260624161047/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-08-01",
+      "metric": "ios_rating_count",
+      "value": 2297,
+      "url": "https://web.archive.org/web/20260801042429/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-08-01",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20260801042429/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-09-01",
+      "metric": "ios_rating_count",
+      "value": 2385,
+      "url": "https://web.archive.org/web/20260901181708/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-09-01",
+      "metric": "ios_rating_avg",
+      "value": 4.9,
+      "url": "https://web.archive.org/web/20260901181708/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070"
+    },
+    {
+      "date": "2026-09-11",
+      "metric": "ios_rating_count",
+      "value": 2410,
+      "url": "https://itunes.apple.com/lookup?id=6443918070&country=us"
+    }
+  ],
+  "insights": {
+    "launch_date": "2022-11-26",
+    "observed_from": {
+      "date": "2022-11-29",
+      "value": 1
+    },
+    "pre_launch_days": 483,
+    "milestones": [
+      {
+        "ratings": 100,
+        "date": "2024-02-26",
+        "days": null,
+        "days_min": 175,
+        "days_max": 457
+      },
+      {
+        "ratings": 1000,
+        "date": "2025-10-05",
+        "days": null,
+        "days_min": 857,
+        "days_max": 1044
+      },
+      {
+        "ratings": 10000,
+        "date": null,
+        "days": null,
+        "days_min": null,
+        "days_max": null
+      }
+    ],
+    "year_one": {
+      "value": 184,
+      "measured_on": "2024-02-26",
+      "day": 457
+    },
+    "feature_releases": 16,
+    "median_days_between_releases": 63,
+    "first_content_day": 71,
+    "content_posts": 7,
+    "repositionings": 4,
+    "growth_early": 12.09251101321586,
+    "growth_recent": 93.54545454545455,
+    "growth_windows": {
+      "early": {
+        "from": "2022-11-29",
+        "to": "2024-02-26"
+      },
+      "recent": {
+        "from": "2026-05-24",
+        "to": "2026-09-11"
+      }
+    },
+    "reading_spacing_days": 43,
+    "growth_multiple": 7.7358171882762035,
+    "current_pricing": [
+      {
+        "period": "month",
+        "price": 0.99
+      },
+      {
+        "period": "year",
+        "price": 5.99
+      },
+      {
+        "period": "lifetime",
+        "price": 14.99
+      }
+    ],
+    "price_change": null,
+    "quality": {
+      "series": [
+        {
+          "date": "2022-11-29",
+          "value": 5
+        },
+        {
+          "date": "2023-02-01",
+          "value": 5
+        },
+        {
+          "date": "2023-04-03",
+          "value": 5
+        },
+        {
+          "date": "2023-05-20",
+          "value": 5
+        },
+        {
+          "date": "2024-02-26",
+          "value": 4.9
+        },
+        {
+          "date": "2024-08-26",
+          "value": 4.9
+        },
+        {
+          "date": "2024-10-08",
+          "value": 4.9
+        },
+        {
+          "date": "2024-11-17",
+          "value": 4.8
+        },
+        {
+          "date": "2025-01-16",
+          "value": 4.8
+        },
+        {
+          "date": "2025-02-07",
+          "value": 4.9
+        },
+        {
+          "date": "2025-03-07",
+          "value": 4.9
+        },
+        {
+          "date": "2025-04-01",
+          "value": 4.9
+        },
+        {
+          "date": "2025-10-05",
+          "value": 4.9
+        },
+        {
+          "date": "2025-11-17",
+          "value": 4.9
+        },
+        {
+          "date": "2026-01-29",
+          "value": 4.9
+        },
+        {
+          "date": "2026-04-18",
+          "value": 4.9
+        },
+        {
+          "date": "2026-05-24",
+          "value": 4.9
+        },
+        {
+          "date": "2026-06-24",
+          "value": 4.9
+        },
+        {
+          "date": "2026-08-01",
+          "value": 4.9
+        },
+        {
+          "date": "2026-09-01",
+          "value": 4.9
+        }
+      ],
+      "first": {
+        "date": "2022-11-29",
+        "value": 5
+      },
+      "last": {
+        "date": "2026-09-01",
+        "value": 4.9
+      },
+      "low": {
+        "date": "2024-11-17",
+        "value": 4.8
+      },
+      "verdict": "held",
+      "scale_from": 1,
+      "scale_to": 2385
+    },
+    "engagement": {
+      "date": "2026-02-15",
+      "reviews": 10100,
+      "installs": "500,000+",
+      "per_1k_min": 10.1,
+      "per_1k_max": 20.2
+    },
+    "age_series": [
+      {
+        "month": 0,
+        "value": 1
+      },
+      {
+        "month": 2,
+        "value": 19
+      },
+      {
+        "month": 4,
+        "value": 26
+      },
+      {
+        "month": 6,
+        "value": 33
+      },
+      {
+        "month": 15,
+        "value": 184
+      },
+      {
+        "month": 21,
+        "value": 313
+      },
+      {
+        "month": 22,
+        "value": 340
+      },
+      {
+        "month": 24,
+        "value": 371
+      },
+      {
+        "month": 26,
+        "value": 661
+      },
+      {
+        "month": 26,
+        "value": 783
+      },
+      {
+        "month": 27,
+        "value": 870
+      },
+      {
+        "month": 28,
+        "value": 913
+      },
+      {
+        "month": 34,
+        "value": 1359
+      },
+      {
+        "month": 36,
+        "value": 1478
+      },
+      {
+        "month": 38,
+        "value": 1737
+      },
+      {
+        "month": 41,
+        "value": 1974
+      },
+      {
+        "month": 42,
+        "value": 2067
+      },
+      {
+        "month": 43,
+        "value": 2184
+      },
+      {
+        "month": 44,
+        "value": 2297
+      },
+      {
+        "month": 45,
+        "value": 2385
+      },
+      {
+        "month": 45,
+        "value": 2410
+      }
+    ]
+  },
+  "brief": {
+    "headline": "16 months in public before launch. Slow for a year, then 8× faster.",
+    "paragraphs": [
+      "HabitKit was public for 16 months before the app came out: the domain was registered on Jul 31, 2021, and the app launched on Nov 26, 2022.",
+      "At day 457 it had 184 ratings (the closest snapshot we have to its first birthday). It passed 1,000 ratings somewhere between month 28 and month 34.",
+      "They shipped 16 feature updates, roughly every 9 weeks. 8 said what was new; the rest said nothing beyond \"bug fixes\", or nothing at all.",
+      "Their pricing first shows up on Feb 26, 2024, with 3 plans: $0.99/month, $5.99/year, $14.99 lifetime. It changed 3 more times after that.",
+      "They rewrote their homepage headline 4 times. The latest: “HabitKit · The Habit Tracker You Can Actually See”.",
+      "What we can see of their marketing: 4 blog posts, all in 2024; 4 podcast appearances; 1 mention by someone else.",
+      "They took down 1 page: /sebsn. The archive still has it; the live site says 404.",
+      "Their App Store star rating stayed at 4.9 while the number of ratings grew from 1 to 2,385.",
+      "On Android, somewhere between 10 and 20 of every 1,000 people who installed it left a review (10,100 reviews, 500,000+ installs — a range, because Google Play only shows installs in brackets).",
+      "They went from about 12 new ratings a month (Nov 2022–Feb 2024) to about 94 (May 2026–Sep 2026): 7.7× faster."
+    ],
+    "caveat": "We could check only 5 of 27 moves against growth, and 2 were followed by faster growth. That's timing, not proof: our snapshots are about 6 weeks apart, so moves closer together than that blur into one."
+  },
+  "attribution": "2 of the 5 moves we could check were followed by faster growth. That's timing, not proof: our snapshots are about 6 weeks apart.",
+  "coverage": [
+    {
+      "source": "itunes",
+      "status": "ok",
+      "note": "2 events, 1 metrics"
+    },
+    {
+      "status": "ok",
+      "note": "registered 2021-07-31",
+      "source": "rdap"
+    },
+    {
+      "status": "ok",
+      "note": "37 captures, sampled 24, 5 positioning changes",
+      "source": "wayback"
+    },
+    {
+      "status": "ok",
+      "note": "95 archived URLs, 11 pages, 4 structural events, 1/10 live pages now 404",
+      "source": "structure"
+    },
+    {
+      "status": "ok",
+      "note": "26 captures, sampled 20, 20 rating points, 71 releases seen (15 feature releases shown), 9 captures with a legible price catalogue",
+      "source": "appstore"
+    },
+    {
+      "status": "partial",
+      "note": "21 captures, sampled 16, 11 install readings, 4 unreachable, 1 unscopeable",
+      "source": "playstore"
+    },
+    {
+      "status": "ok",
+      "note": "4 posts in sitemap, 4 dated",
+      "source": "blog"
+    },
+    {
+      "status": "ok",
+      "note": "23 search hits, 4 mention \"habitkit\", 19 unrelated",
+      "source": "podcast"
+    },
+    {
+      "source": "github",
+      "status": "blocked",
+      "note": "missing github handle"
+    },
+    {
+      "status": "ok",
+      "note": "1 hits for habitkit.app",
+      "source": "hackernews"
+    }
+  ],
+  "violations": [],
+  "withheld": []
+}

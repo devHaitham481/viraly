@@ -110,6 +110,23 @@ export interface AppIdentity {
   domain: string | null;
   ios_id: string;
   play_id: string | null;
+  /**
+   * How `play_id` was found: `assetlinks.json` (published by the owner, verified by Google), the
+   * site's own Play badge, or `ios bundle id (guess)`. Optional: identities stored before 2026-10
+   * don't carry it.
+   */
+  play_id_source?: string | null;
+  /** The seller as Apple records it — a company or a person. */
+  developer?: string | null;
+  /**
+   * The App Store release date. The anchor for what counts as this product's history: a domain can
+   * be decades older than the app, under another owner (BeReal's was registered in 2001).
+   */
+  released?: string | null;
+  /**
+   * A person, when one can be named. Apple's `sellerName` is the legal seller — for a company that is
+   * the company ("BeReal"), which is not a founder. See `looksLikePerson` in itunes.ts.
+   */
   founder: string | null;
   /** How the founder was resolved, so a wrong attribution is traceable. */
   founder_source: string | null;

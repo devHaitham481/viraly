@@ -51,6 +51,8 @@ async function claim(): Promise<Claim | null> {
            jsonb_build_object(
              'ios_id', t.ios_id, 'name', t.name, 'domain', t.domain, 'play_id', t.play_id,
              'founder', t.founder, 'founder_source', t.founder_source, 'artwork', t.artwork,
+             'developer', t.developer, 'play_id_source', t.play_id_source,
+             'released', to_char(t.released, 'YYYY-MM-DD'),
              'store_url', t.store_url, 'handles', t.handles
            ) AS app`;
   return rows[0] ?? null;
@@ -79,7 +81,7 @@ async function runOne(job: Claim): Promise<void> {
       const now = Date.now();
       if (now - lastWrite < 700) return;
       lastWrite = now;
-      sql`UPDATE source_runs SET progress = ${note} WHERE id = ${job.id}`.catch(() => {});
+      sql`UPDATE source_runs SET progress = ${note} WHERE id = ${job.id}`.catch(() => { });
     };
 
     // Cache in front of the limiter: a hit must not spend a token, or a fully cached re-crawl
@@ -99,7 +101,7 @@ async function runOne(job: Claim): Promise<void> {
               WHERE id=${job.id}`;
     console.log(
       `  ${source.id.padEnd(12)} ${coverage.status.padEnd(7)} ${events.length}e ${metrics.length}m  ` +
-        `${Date.now() - started}ms  cache ${stats.hits}/${stats.hits + stats.misses}`,
+      `${Date.now() - started}ms  cache ${stats.hits}/${stats.hits + stats.misses}`,
     );
   } catch (err) {
     // A source that throws is a bug in that source — `collect` is contracted never to. Retry a
@@ -123,7 +125,7 @@ async function main() {
   console.log("worker ready");
 
   let idle = false;
-  for (;;) {
+  for (; ;) {
     // Liveness, not progress: the app needs to distinguish "nothing is processing this" from
     // "this is slow". Cheap enough to write on every poll.
     // Publish which sources this process actually knows. The app enqueues from its own registry, so
@@ -132,7 +134,7 @@ async function main() {
     const known = SOURCES.map((s) => s.id);
     await db()`
       INSERT INTO worker_heartbeat (id, beat_at, sources) VALUES (1, now(), ${known})
-      ON CONFLICT (id) DO UPDATE SET beat_at = now(), sources = EXCLUDED.sources`.catch(() => {});
+      ON CONFLICT (id) DO UPDATE SET beat_at = now(), sources = EXCLUDED.sources`.catch(() => { });
 
     const job = await claim();
     if (!job) {

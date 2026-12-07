@@ -122,6 +122,8 @@ export async function lookupApp(iosId: string, ctx: Ctx): Promise<ItunesCrawl> {
     play_id: null,
     founder: null,
     founder_source: null,
+    developer: null,
+    released: null,
     artwork: null,
     store_url: null,
     handles: {},
@@ -172,16 +174,22 @@ export async function lookupApp(iosId: string, ctx: Ctx): Promise<ItunesCrawl> {
   // URL, so keeping it would silently find zero Wayback snapshots.
   const storeUrl = (r.trackViewUrl ?? `https://apps.apple.com/app/id${iosId}`).split("?")[0];
   const developer = r.sellerName ?? r.artistName ?? null;
+  const domain = hostOf(r.sellerUrl);
+  const founder = developer && looksLikePerson(developer, r.trackName ?? "", domain) ? developer : null;
 
   const app: AppIdentity = {
     name: r.trackName ?? "",
-    domain: hostOf(r.sellerUrl),
+    domain,
     ios_id: iosId,
-    // The iOS bundle id is usually the Play package id too. Unverified until E5 actually checks
-    // the Play listing, so it is recorded as a lead, not a fact.
+    // The iOS bundle id is often the Play package id too — and often not (NGL's `fun.ask`, BeReal's
+    // `AlexisBarreyat.BeReal`). Recorded as a guess; handle discovery replaces it with what the
+    // site itself declares.
     play_id: r.bundleId ?? null,
-    founder: developer,
-    founder_source: developer ? "itunes lookup sellerName" : null,
+    play_id_source: r.bundleId ? "ios bundle id (guess)" : null,
+    developer,
+    founder,
+    founder_source: founder ? "itunes lookup sellerName" : null,
+    released: isoDate(r.releaseDate),
     artwork: r.artworkUrl100 ?? null,
     store_url: storeUrl,
     // Populated by handle resolution, which needs the domain this lookup just produced.
@@ -242,4 +250,30 @@ export async function lookupApp(iosId: string, ctx: Ctx): Promise<ItunesCrawl> {
       note: `${events.length} events, ${metrics.length} metrics`,
     },
   };
+}
+
+/** Legal-entity words. A seller name carrying one is a company, never a person. */
+const COMPANY = /\b(inc|llc|l\.l\.c|ltd|limited|gmbh|ug|ag|sas|sarl|s\.a|sa|bv|b\.v|ab|oy|pty|plc|corp|corporation|co|company|holdings|group|labs?|studios?|apps?|software|technologies|technology|tech|media|games|digital|ventures|solutions|interactive|mobile)\b\.?/i;
+
+/**
+ * Whether Apple's seller name is a person rather than a company.
+ *
+ * Two to four capitalised name tokens, no legal-entity word, and nothing shared with the app's name
+ * or domain — "Sebastian Roehl" passes; "BeReal", "Hinge, Inc." and "NGL Labs" don't. Wrong in the
+ * conservative direction on purpose: a missed founder costs a label, a company called a founder puts
+ * a false name on every founder-side row.
+ */
+export function looksLikePerson(seller: string, appName: string, domain: string | null): boolean {
+  const name = seller.trim();
+  if (COMPANY.test(name)) return false;
+  const tokens = name.split(/\s+/);
+  if (tokens.length < 2 || tokens.length > 4) return false;
+  if (!tokens.every((t) => /^\p{Lu}[\p{L}'’.-]*$/u.test(t))) return false;
+  const norm = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const brand = norm(domain?.split(".")[0] ?? "");
+  const app = norm(appName.split(/[:\-–—|]/)[0]);
+  return !tokens.some((t) => {
+    const n = norm(t);
+    return n.length >= 3 && ((brand && (brand.includes(n) || n.includes(brand))) || app.includes(n));
+  });
 }

@@ -1,9 +1,5 @@
 import { Crawler } from "@/components/Crawler";
-import { Timeline } from "@/components/Timeline";
-import { CoverageReport } from "@/components/CoverageReport";
-import { GrowthChart } from "@/components/GrowthChart";
-import { InsightsPanel } from "@/components/Insights";
-import { Summary } from "@/components/Summary";
+import { ReportView } from "@/components/ReportView";
 import { DEMO } from "@/lib/demo";
 import type { SourceId } from "@/lib/schema";
 
@@ -34,32 +30,32 @@ const SOURCES: { id: SourceId; label: string; what: string }[] = [
 
 const DELIVERS = [
   {
-    title: "A chronological timeline",
-    body: "Every dated move from the first public trace to today, grouped into steps — two events three days apart are one measurement, not two.",
+    title: "Everything they did, in order",
+    body: "Every dated move from the first public trace to today: launches, releases, price changes, headline rewrites, blog posts, podcasts. Each one links to where we found it.",
   },
   {
-    title: "What each step did",
-    body: "The growth reading either side of it. Where a change is measurable it says so; where it is not, it says that instead of guessing.",
+    title: "What happened to growth right after",
+    body: "Whether new ratings came in faster or slower after each move. Where we can't tell, it says so instead of guessing.",
   },
   {
-    title: "Benchmarks",
-    body: "Ratings at year one, time to the first thousand, shipping cadence, price moves. The numbers teardowns leave out because the story reads better without them.",
+    title: "The numbers",
+    body: "Ratings after one year, time to the first thousand, how often they ship, every price change. The numbers teardowns leave out because the story reads better without them.",
   },
   {
-    title: "A coverage report",
-    body: "Which sources answered, which failed, and which had nothing. A gap in the timeline must never look like a gap in the crawl.",
+    title: "What we couldn't see",
+    body: "Which sources we checked, which failed, and which channels can't be seen from public data at all. A quiet stretch in the timeline should never just be a gap in what we checked.",
   },
 ];
 
 export default function Home() {
-  const { app, brief, steps, insights, events, metrics, coverage, span, recorded_at } = DEMO;
+  const { app, brief, events, metrics, coverage, span, recorded_at } = DEMO;
 
   const bySource = new Map<string, number>();
   for (const e of events) bySource.set(e.source, (bySource.get(e.source) ?? 0) + 1);
 
   const stats = [
     { value: String(events.length), label: "dated events" },
-    { value: String(metrics.length), label: "growth readings" },
+    { value: String(metrics.length), label: "growth snapshots" },
     { value: `${DEMO.sources_ok}/${coverage.length}`, label: "sources answered" },
     { value: "0", label: "invented values" },
   ];
@@ -157,22 +153,7 @@ export default function Home() {
           </div>
 
           <div className="px-2.5 pb-8 pt-1 sm:px-8">
-            <Summary brief={brief} name={app.name} />
-
-            <section className="mt-10">
-              <h3 className="text-sm font-medium text-[var(--color-muted)]">Timeline</h3>
-              <p className="mt-1 text-sm text-[var(--color-muted)]">{DEMO.attribution}</p>
-              <Timeline steps={steps} />
-            </section>
-
-            <section className="mt-10">
-              <h3 className="text-sm font-medium text-[var(--color-muted)]">Growth</h3>
-              <GrowthChart metrics={metrics} events={events} />
-            </section>
-
-            <InsightsPanel insights={insights} name={app.name} />
-
-            <CoverageReport coverage={coverage} />
+            <ReportView report={DEMO} />
           </div>
         </div>
       </section>
@@ -237,10 +218,9 @@ export default function Home() {
                 It tells you what it cannot tell you
               </h2>
               <p className="mt-4 leading-relaxed text-[var(--color-paper)]/70">
-                Archived readings land roughly every two months, so most steps have no measurement
-                close enough on either side to judge. Saying so is the feature. A confident number
-                derived from data that cannot support it is the failure this whole project is built
-                against.
+                Our snapshots of an app&rsquo;s ratings are weeks apart, so most moves have nothing close
+                enough on either side to judge. Saying so is the point. A confident number built on data
+                that can&rsquo;t support it is exactly what this project is built to avoid.
               </p>
             </div>
 

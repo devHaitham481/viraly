@@ -105,6 +105,13 @@ export interface Insights {
   /** Ratings per month early and late, over disjoint windows. Null when the series is too short. */
   growth_early: number | null;
   growth_recent: number | null;
+  /**
+   * The dates each window covers. "Early" means early *in our readings*, which for an app whose
+   * archive starts years after launch is not early in its life — prose must say which.
+   */
+  growth_windows: { early: { from: string; to: string }; recent: { from: string; to: string } } | null;
+  /** Median days between rating readings — the resolution every "coincided" claim is limited by. */
+  reading_spacing_days: number | null;
   growth_multiple: number | null;
   /** Series keyed by months since launch, for comparing apps of different ages. */
   age_series: { month: number; value: number }[];
@@ -128,15 +135,22 @@ const toDate = (s: string) => new Date(`${s}T00:00:00Z`);
 const daysBetween = (a: string, b: string) =>
   Math.round((toDate(b).getTime() - toDate(a).getTime()) / 86_400_000);
 
-/** Average ratings/month across consecutive readings. */
+/**
+ * Ratings per month across a run of readings: total change over total time.
+ *
+ * Not the mean of per-interval rates — that weights a noisy three-day interval the same as a
+ * 200-day one, and weekly readings made the multiple swing on a single pair.
+ */
 function ratePerMonth(points: { date: string; value: number }[]): number | null {
-  const rates: number[] = [];
-  for (let i = 1; i < points.length; i++) {
-    const days = daysBetween(points[i - 1].date, points[i].date);
-    if (days > 0) rates.push(((points[i].value - points[i - 1].value) / days) * 30);
-  }
-  return rates.length ? rates.reduce((a, b) => a + b, 0) / rates.length : null;
+  if (points.length < 2) return null;
+  const days = daysBetween(points[0].date, points.at(-1)!.date);
+  return days > 0 ? ((points.at(-1)!.value - points[0].value) / days) * 30 : null;
 }
+
+/** How far from day 365 a reading may be and still be called the one-year mark. */
+export const YEAR_ONE_TOLERANCE_DAYS = 120;
+/** The App Store opened in July 2008; no trace of an app's own site predates it. */
+const EPOCH = "2008-07-10";
 
 function median(xs: number[]): number | null {
   if (!xs.length) return null;
@@ -153,7 +167,11 @@ export function computeInsights(events: Event[], metrics: Metric[]): Insights {
     .map((m) => ({ date: m.date, value: m.value as number }))
     .sort((a, b) => a.date.localeCompare(b.date));
 
-  const launch = evs.find((e) => e.kind === "launch")?.date ?? null;
+  // The store launch specifically. A Product Hunt or Show HN launch dated earlier would otherwise
+  // silently move every milestone and the pre-launch span.
+  const launch =
+    (evs.find((e) => e.kind === "launch" && e.source === "itunes") ?? evs.find((e) => e.kind === "launch"))
+      ?.date ?? null;
 
   // Everything below is relative to launch; without it only counts are meaningful.
   const afterLaunch = launch ? ratings.filter((r) => r.date >= launch) : ratings;
@@ -208,7 +226,11 @@ export function computeInsights(events: Event[], metrics: Metric[]): Insights {
         best = r;
       }
     }
-    yearOne = { value: best.value, measured_on: best.date, day: daysBetween(launch, best.date) };
+    // A reading 4.5 years in is not "the nearest reading to its first anniversary" in any useful
+    // sense; past the tolerance there is no year-one figure, and `observed_from` says why.
+    if (bestGap <= YEAR_ONE_TOLERANCE_DAYS) {
+      yearOne = { value: best.value, measured_on: best.date, day: daysBetween(launch, best.date) };
+    }
   }
 
   /**
@@ -219,7 +241,14 @@ export function computeInsights(events: Event[], metrics: Metric[]): Insights {
    * by parsing their prose is fragile; anchoring on the structured part is the least-bad version of
    * it until `Event` carries a subtype.
    */
-  const releases = evs.filter((e) => /^Version \d[\d.]*\b/.test(e.title));
+  // One per version: iTunes and the archived store page both report the current version, and
+  // counting it twice adds a zero-day gap that drags the cadence toward "weekly".
+  const byVersion = new Map<string, Event>();
+  for (const e of evs) {
+    const v = /^Version (\d[\d.]*)\b/.exec(e.title)?.[1];
+    if (v && !byVersion.has(v)) byVersion.set(v, e);
+  }
+  const releases = [...byVersion.values()].sort((a, b) => a.date.localeCompare(b.date));
   const gaps: number[] = [];
   for (let i = 1; i < releases.length; i++) {
     gaps.push(daysBetween(releases[i - 1].date, releases[i].date));
@@ -235,14 +264,24 @@ export function computeInsights(events: Event[], metrics: Metric[]): Insights {
    */
   const window = Math.min(5, Math.floor(afterLaunch.length / 2));
   const comparable = window >= 2;
-  const early = comparable ? ratePerMonth(afterLaunch.slice(0, window)) : null;
-  const recent = comparable ? ratePerMonth(afterLaunch.slice(-window)) : null;
+  const earlyPts = afterLaunch.slice(0, window);
+  const recentPts = afterLaunch.slice(-window);
+  const early = comparable ? ratePerMonth(earlyPts) : null;
+  const recent = comparable ? ratePerMonth(recentPts) : null;
+  const span = (p: { date: string }[]) => ({ from: p[0].date, to: p.at(-1)!.date });
+
+  const spacings = ratings.slice(1).map((r, i) => daysBetween(ratings[i].date, r.date)).filter((d) => d > 0);
 
   // The project's own first trace — NOT the earliest event of any source. With GitHub enabled the
   // oldest starred repo can predate the product by years, which rendered as "public 79 months
   // before launch". Domain registration counts and usually predates the first capture.
+  //
+  // Only the product's own side counts, and nothing before the App Store existed: a domain bought
+  // from a previous owner carries that owner's registration date and archive. BeReal's 2001 record
+  // became "222 months in public before launch". Sources mark such rows `by_founder: false`.
   const firstSiteEvent =
-    evs.find((e) => e.source === "rdap" || e.source === "wayback")?.date ?? null;
+    evs.find((e) => (e.source === "rdap" || e.source === "wayback") && e.by_founder && e.date >= EPOCH)
+      ?.date ?? null;
 
   // Pricing comes in as one metric series per billing period, e.g. `ios_price_month`.
   const priceSeries = new Map<string, { date: string; value: number }[]>();
@@ -336,6 +375,8 @@ export function computeInsights(events: Event[], metrics: Metric[]): Insights {
     repositionings,
     growth_early: early,
     growth_recent: recent,
+    growth_windows: comparable ? { early: span(earlyPts), recent: span(recentPts) } : null,
+    reading_spacing_days: median(spacings),
     // Guard against a near-zero denominator: early growth of 0.1/month would report a 900× multiple.
     growth_multiple: early !== null && recent !== null && early >= 1 ? recent / early : null,
     current_pricing: currentPricing,

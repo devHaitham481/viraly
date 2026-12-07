@@ -13,7 +13,8 @@
     "golden": "node scripts/golden.ts",
     "test:db": "node --test \"tests/db/*.test.ts\"",
     "worker": "node worker/index.ts",
-    "queue": "node scripts/queue.ts"
+    "queue": "node scripts/queue.ts",
+    "audit": "node scripts/audit-reports.ts"
   },
   "dependencies": {
     "next": "^16.3.4",

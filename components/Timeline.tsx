@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { daysBetween, gapLabel, type Impact, type Step, type Verdict } from "@/lib/impact";
 import type { Event } from "@/lib/schema";
+import { CHANNELS, channelOf, isBareRelease, isMaintenanceRelease } from "@/lib/channels";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -9,31 +10,49 @@ function shortDate(iso: string) {
   return { day: `${Number(d)} ${MONTHS[Number(m) - 1]}`, year: y };
 }
 
-const VERDICT: Record<Exclude<Verdict, "unknown">, { label: string; arrow: string; cls: string }> = {
+export const VERDICT: Record<Exclude<Verdict, "unknown">, { label: string; arrow: string; cls: string }> = {
   accelerated: {
-    label: "Growth picked up",
+    label: "Grew faster after",
     arrow: "↑",
     cls: "border-emerald-600/25 bg-emerald-600/8 text-emerald-800",
   },
   slowed: {
-    label: "Growth slowed",
+    label: "Grew slower after",
     arrow: "↓",
     cls: "border-[var(--color-accent)]/30 bg-[var(--color-accent)]/8 text-[var(--color-accent)]",
   },
   steady: {
-    label: "Held steady",
+    label: "No change after",
     arrow: "→",
     cls: "border-[var(--color-line)] bg-[var(--surface)] text-[var(--color-muted)]",
   },
 };
 
-const rate = (v: number | null) => (v === null ? "—" : `${Math.round(v)}/mo`);
+export const rate = (v: number | null) => (v === null ? "—" : `${Math.round(v).toLocaleString("en-US")}/mo`);
 
 /** A step is "theirs" when the product's own side did any part of it. */
 const isTheirMove = (step: Step) => step.events.some((e) => e.by_founder);
 const isLaunch = (step: Step) => step.events.some((e) => e.kind === "launch");
 
 function Action({ event }: { event: Event }) {
+  // A release with no archived notes has nothing to say beyond its number; a full row for it reads
+  // as weight the evidence doesn't have.
+  if (isMaintenanceRelease(event)) {
+    return (
+      <li className="text-xs text-[var(--color-muted)]">
+        <a
+          href={event.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="decoration-[var(--color-line)] underline-offset-4 hover:underline"
+        >
+          {event.title}
+        </a>
+        <span className="mx-1.5 opacity-40">·</span>
+        {isBareRelease(event) ? "no release notes archived" : "maintenance notes only"}
+      </li>
+    );
+  }
   return (
     <li>
       <a
@@ -45,7 +64,7 @@ function Action({ event }: { event: Event }) {
         {event.title}
       </a>
       <div className="mt-0.5 text-xs text-[var(--color-muted)]">
-        {event.kind.replace(/_/g, " ")}
+        {CHANNELS[channelOf(event)].label}
         <span className="mx-1.5 opacity-40">·</span>
         <span className="font-mono">{event.source}</span>
         {/* Named only when someone outside the product did it — "they shipped v1.2" needs no byline. */}
@@ -100,12 +119,12 @@ function Effect({ impact }: { impact: Impact }) {
             {v.label}
           </span>
           <div className="mt-1 text-xs tabular-nums text-[var(--color-muted)]">
-            {rate(impact.velocity_before)} → {rate(impact.velocity_after)}
+            new ratings: {rate(impact.velocity_before)} → {rate(impact.velocity_after)}
           </div>
         </div>
       ) : (
         <div className="text-xs text-[var(--color-muted)]/60 md:mt-1.5">
-          {impact.reason === "no growth data" ? "no growth data" : "not measurable"}
+          {impact.reason?.startsWith("no growth data") ? "no growth data" : "can't tell"}
         </div>
       )}
     </div>
@@ -169,7 +188,7 @@ export function Timeline({ steps }: { steps: Step[] }) {
       >
         <span className="text-right">When</span>
         <span>What they did</span>
-        <span className="text-right">Effect on growth</span>
+        <span className="text-right">Growth right after</span>
       </div>
 
       <ol>

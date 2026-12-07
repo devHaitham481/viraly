@@ -112,10 +112,15 @@ describe("playstore source", () => {
   });
 
   test("never reaches the network", async () => {
-    // With no fixtures at all, the listing check itself cannot run — reported as unverifiable
-    // rather than as a confident "this app has no Android listing".
+    // With no fixtures at all, the listing check itself cannot run — never a confident "this app has
+    // no Android listing".
+    //
+    // This used to expect `blocked`. That was the old catch-all treating every error as a 404. A
+    // missing fixture is "we could not look", which `Coverage` calls `failed`; `blocked` means "we had
+    // nothing to look with" (audit 2026-10-07, CLAUDE.md "absence is only evidence…").
     const { coverage } = await playstore.collect(habitkit, replayCtx({}, FROZEN_NOW));
-    assert.equal(coverage.status, "blocked");
+    assert.equal(coverage.status, "failed");
+    assert.equal(/no Play listing/.test(coverage.note ?? ""), false);
   });
 });
 

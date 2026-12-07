@@ -14,6 +14,7 @@ import { appstore } from "../lib/sources/appstore.ts";
 import { missingNeeds, SOURCES } from "../lib/sources/registry.ts";
 import type { Coverage, Event, Metric } from "../lib/schema.ts";
 import { FROZEN_NOW, GOLDEN } from "../tests/helpers.ts";
+import { buildReport } from "../lib/report.ts";
 
 const OUT = path.join(FIXTURE_DIR, "golden");
 
@@ -106,4 +107,16 @@ console.log(
     `${demoCoverage.filter((c) => c.status === "ok" || c.status === "partial").length}/${demoCoverage.length} sources`,
 );
 
-console.log(`\n${Object.keys(GOLDEN).length + 3} golden files → fixtures/golden/`);
+/**
+ * The whole report, built from the demo crawl above. Golden-tested as one object so that any change
+ * to what a reader sees — a reworded answer, a reordered playbook, a different moment picked — shows
+ * up as a diff to review rather than slipping through piecewise tests.
+ */
+const report = buildReport(
+  { app: { ...DEMO_APP, artwork: resolved.app.artwork }, events: demoEvents, metrics: demoMetrics, coverage: demoCoverage },
+  { as_of: FROZEN_NOW.slice(0, 10) },
+);
+await writeFile(path.join(OUT, "report-habitkit.json"), JSON.stringify(report, null, 2) + "\n");
+console.log(`  report       v${report.version}, ${report.steps.length} steps, ${report.moments.length} moments`);
+
+console.log(`\n${Object.keys(GOLDEN).length + 4} golden files → fixtures/golden/`);

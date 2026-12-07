@@ -18,7 +18,7 @@
  */
 
 import type { Metric, Event } from "../schema.ts";
-import type { Ctx } from "../fetcher.ts";
+import { httpStatus, type Ctx } from "../fetcher.ts";
 import type { Source, SourceResult } from "./registry.ts";
 
 const CDX = "http://web.archive.org/cdx/search/cdx";
@@ -154,13 +154,18 @@ export const playstore: Source = {
       // for an app that may well have an Android listing under a different package entirely.
       try {
         await ctx.fetchText(playUrl(pkg));
-      } catch {
+      } catch (err) {
+        // Only a 4xx says "no listing here". A timeout or a 5xx is "we could not look" (CLAUDE.md:
+        // absence is only evidence when the server says so).
+        const status = httpStatus(err);
+        const how = !app.play_id_source || /guess/.test(app.play_id_source)
+          ? "the package id is inferred from the iOS bundle id and may be wrong"
+          : `package from ${app.play_id_source}`;
         return {
           events: [], metrics: [],
-          coverage: {
-            status: "blocked",
-            note: `no Play listing at "${pkg}" — the package id is inferred from the iOS bundle id and may be wrong`,
-          },
+          coverage: status !== null && status >= 400 && status < 500
+            ? { status: "blocked", note: `no Play listing at "${pkg}" (${status}) — ${how}` }
+            : { status: "failed", note: `could not check Play for "${pkg}": ${err instanceof Error ? err.message : String(err)}` },
         };
       }
 

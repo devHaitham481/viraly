@@ -1,4 +1,5 @@
 import type { Event, Metric } from "@/lib/schema";
+import { roleOf } from "@/lib/channels";
 
 /**
  * The growth curve, with events marked on it.
@@ -8,7 +9,16 @@ import type { Event, Metric } from "@/lib/schema";
  *
  * Inline SVG, no chart library — one series and a set of ticks does not earn a dependency.
  */
-export function GrowthChart({ metrics, events }: { metrics: Metric[]; events: Event[] }) {
+export function GrowthChart({
+  metrics,
+  events,
+  basis,
+}: {
+  metrics: Metric[];
+  events: Event[];
+  /** What the chart is drawn from, in words (`Report.basis`). Generated from what was plotted. */
+  basis?: string;
+}) {
   const points = metrics
     .filter((m) => m.metric === "ios_rating_count" && typeof m.value === "number")
     .map((m) => ({ t: Date.parse(m.date), v: m.value as number }))
@@ -46,9 +56,18 @@ export function GrowthChart({ metrics, events }: { metrics: Metric[]; events: Ev
   }));
   const gaps = segments.filter((s) => s.interpolated).length;
 
+  const inRange = (e: Event) => {
+    const t = Date.parse(e.date);
+    return !Number.isNaN(t) && t >= t0 && t <= t1;
+  };
   const marks = events
-    .map((e) => ({ ...e, t: Date.parse(e.date) }))
-    .filter((e) => !Number.isNaN(e.t) && e.t >= t0 && e.t <= t1);
+    .filter((e) => roleOf(e) !== "outcome" && inRange(e))
+    .map((e) => ({ ...e, t: Date.parse(e.date) }));
+  // Growth thresholds are results, not moves — drawn on the curve's own colour so they read as
+  // part of the growth story rather than as something the team did.
+  const outcomes = events
+    .filter((e) => roleOf(e) === "outcome" && inRange(e))
+    .map((e) => ({ ...e, t: Date.parse(e.date) }));
 
   const fmt = (t: number) =>
     new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric" });
@@ -95,6 +114,21 @@ export function GrowthChart({ metrics, events }: { metrics: Metric[]; events: Ev
           </g>
         ))}
 
+        {outcomes.map((e, i) => (
+          <g key={`o${i}`}>
+            <line
+              x1={x(e.t)} x2={x(e.t)} y1={PAD.top} y2={H - PAD.bottom}
+              stroke="var(--color-accent)" strokeWidth="1" strokeDasharray="1 3" opacity="0.7"
+            />
+            <rect
+              x={x(e.t) - 3} y={H - PAD.bottom - 3} width="6" height="6"
+              transform={`rotate(45 ${x(e.t)} ${H - PAD.bottom})`} fill="var(--color-accent)"
+            >
+              <title>{`${e.date} · ${e.title}`}</title>
+            </rect>
+          </g>
+        ))}
+
         <text x={PAD.left} y={H - 6} fontSize="11" fill="var(--color-muted)">
           {fmt(t0)}
         </text>
@@ -107,11 +141,12 @@ export function GrowthChart({ metrics, events }: { metrics: Metric[]; events: Ev
       </svg>
 
       <figcaption className="mt-1 text-xs text-[var(--color-muted)]">
-        iOS ratings over time, from archived App Store listings · {points.length} dated points ·
-        ticks are events, dashed where the date is approximate
+        {basis ?? <>iOS ratings over time, from archived App Store listings · {points.length} dated points</>}
+        {" "}Marks along the top are their moves (dashed when we only know the date roughly).
+        {outcomes.length > 0 && <> ◆ marks milestones: {outcomes.map((o) => o.title).join(", ")}.</>}
         {gaps > 0 && (
-          <> · {gaps} dashed segment{gaps === 1 ? "" : "s"} span months with no reading — the line
-          there is drawn, not measured</>
+          <> Where the line is dashed we had no snapshot for months, so that stretch is drawn, not
+          measured.</>
         )}
       </figcaption>
     </figure>

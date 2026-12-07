@@ -13,13 +13,13 @@ const TONE: Record<Coverage["status"], string> = {
 
 /** What each state actually means, for a reader who did not design the pipeline. */
 const MEANING: Record<Coverage["status"], string> = {
-  ok: "queried successfully",
-  partial: "queried, but some of it could not be read",
-  empty: "looked, and there is genuinely nothing",
-  failed: "could not look",
-  queued: "waiting for a worker",
-  running: "in progress",
-  blocked: "never ran — a prerequisite could not be resolved",
+  ok: "checked",
+  partial: "checked, but some pages couldn't be read",
+  empty: "checked — there's nothing there",
+  failed: "couldn't check (the site or archive didn't answer)",
+  queued: "waiting to start",
+  running: "checking now",
+  blocked: "couldn't start — something it needs wasn't found",
 };
 
 const PENDING = new Set<Coverage["status"]>(["queued", "running"]);

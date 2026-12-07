@@ -109,19 +109,64 @@ export function isPlausible(handle: string, brand: string, developer: string | n
   return false;
 }
 
+/** A dotted, reversed-domain identifier; a bare word is a false positive. */
+const isPackage = (p: string | undefined): p is string =>
+  !!p && /^[A-Za-z][\w]*(\.[A-Za-z_][\w]*)+$/.test(p) && p.length <= 155;
+
 /**
- * The Android package, taken from the product's own Play badge.
+ * Every Android package the page itself names: Play links (also URL-encoded inside onelink / adjust
+ * redirects), `market://` and `intent://` links, `android-app://` alternates, and the
+ * `google-play-app` meta tag.
  *
- * `play_id` is otherwise copied from the iOS bundle id, which is a guess — NGL's bundle is
- * `fun.ask`, a valid iOS identifier that 404s on Play. A site that links its own Play listing is
- * stating the package outright, and this costs no extra request: the homepage is already fetched
- * for handle discovery.
+ * `play_id` is otherwise copied from the iOS bundle id, which is a guess — NGL's bundle is `fun.ask`
+ * and BeReal's `AlexisBarreyat.BeReal`, and both 404 on Play.
  */
+export function playPackagesFromHtml(html: string): string[] {
+  const text = html.replace(/%3D/gi, "=").replace(/%3F/gi, "?").replace(/%26/gi, "&").replace(/%2F/gi, "/").replace(/&amp;/g, "&");
+  const found: string[] = [];
+  const patterns = [
+    /play\.google\.com\/store\/apps\/details\?(?:[^"'\s<>]*&)?id=([A-Za-z0-9_.]+)/g,
+    /market:\/\/details\?(?:[^"'\s<>]*&)?id=([A-Za-z0-9_.]+)/g,
+    /intent:\/\/[^"'\s<>]*;package=([A-Za-z0-9_.]+)/g,
+    /android-app:\/\/([A-Za-z0-9_.]+)/g,
+    /name=["']google-play-app["'][^>]*content=["']app-id=([A-Za-z0-9_.]+)/g,
+  ];
+  for (const re of patterns) for (const m of text.matchAll(re)) if (isPackage(m[1]) && !found.includes(m[1])) found.push(m[1]);
+  return found;
+}
+
+/** Back-compat: the first package the page names. */
 export function playPackageFromHtml(html: string): string | null {
-  const m = /play\.google\.com\/store\/apps\/details\?(?:[^"'\s<>]*&(?:amp;)?)?id=([A-Za-z0-9_.]+)/.exec(html);
-  const pkg = m?.[1];
-  // Package names are dotted and reversed-domain; a bare word is a false positive.
-  return pkg && pkg.includes(".") && pkg.length <= 155 ? pkg : null;
+  return playPackagesFromHtml(html)[0] ?? null;
+}
+
+/**
+ * Packages declared in `/.well-known/assetlinks.json` — published by the app's owner and verified by
+ * Google for app links, so it is the strongest public statement of "this site's Android app".
+ */
+export function packagesFromAssetLinks(json: string): string[] {
+  try {
+    const statements = JSON.parse(json);
+    if (!Array.isArray(statements)) return [];
+    return [...new Set(
+      statements
+        .map((st) => st?.target?.namespace === "android_app" ? st.target.package_name : undefined)
+        .filter(isPackage),
+    )];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Pick one package from several. A site can link a sister app or a "for Business" app too; the one
+ * whose package carries the domain's brand (`com.bereal.*` for bereal.com) is the subject.
+ */
+export function pickPackage(candidates: string[], domain: string): string | null {
+  if (candidates.length <= 1) return candidates[0] ?? null;
+  const brand = domain.split(".")[0].toLowerCase();
+  return candidates.find((p) => p.toLowerCase().split(".").includes(brand)) ??
+    candidates.find((p) => p.toLowerCase().includes(brand)) ?? null;
 }
 
 export interface HandleScan {
@@ -158,8 +203,10 @@ export function handlesFromHtml(html: string, brand: string, developer: string |
  */
 export interface Discovery {
   handles: Handles;
-  /** Android package, stated by the site's own Play badge. Beats the iOS-bundle guess. */
+  /** Android package, stated by the site itself. Beats the iOS-bundle guess. */
   playPackage: string | null;
+  /** Where `playPackage` came from, for `AppIdentity.play_id_source`. */
+  playSource: string | null;
 }
 
 export async function discoverHandles(
@@ -168,8 +215,24 @@ export async function discoverHandles(
   developer: string | null = null,
 ): Promise<Discovery> {
   const found: Handles = {};
-  let playPackage: string | null = null;
   const brand = domain.split(".")[0];
+
+  // Strongest first: the owner's verified app-links file, on both hosts (CLAUDE.md: fetch both).
+  let playPackage: string | null = null;
+  let playSource: string | null = null;
+  for (const host of [domain, `www.${domain}`]) {
+    try {
+      const pkg = pickPackage(packagesFromAssetLinks(await ctx.fetchText(`https://${host}/.well-known/assetlinks.json`)), domain);
+      if (pkg) {
+        playPackage = pkg;
+        playSource = "assetlinks.json";
+        break;
+      }
+    } catch {
+      // Most sites don't publish one.
+    }
+  }
+  const pagePackages: string[] = [];
 
   for (const path of CANDIDATE_PATHS) {
     try {
@@ -177,13 +240,17 @@ export async function discoverHandles(
       for (const [k, v] of Object.entries(handlesFromHtml(html, brand, developer).handles)) {
         if (!found[k as keyof Handles]) found[k as keyof Handles] = v;
       }
-      playPackage ??= playPackageFromHtml(html);
+      for (const p of playPackagesFromHtml(html)) if (!pagePackages.includes(p)) pagePackages.push(p);
       // The homepage footer usually carries everything; stop early rather than spend more requests.
-      if (Object.keys(found).length >= 2 && playPackage) break;
+      if (Object.keys(found).length >= 2 && (playPackage || pagePackages.length)) break;
     } catch {
       // A missing /about is the norm, not an error.
     }
   }
 
-  return { handles: found, playPackage };
+  if (!playPackage) {
+    playPackage = pickPackage(pagePackages, domain);
+    if (playPackage) playSource = "site's own Play link";
+  }
+  return { handles: found, playPackage, playSource };
 }

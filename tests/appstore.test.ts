@@ -318,10 +318,15 @@ describe("release notes are not cut at their first quotation mark", () => {
     // The blob has \" collapsed to " before matching, so the note's own quotes looked like the one
     // closing the JSON string. Every note silently ended at its first quote: HabitKit 1.9.0 read
     // "…caused the Month view to ignore the" and stopped, mid-sentence, for months.
-    const { events } = await appstore.collect(habitkit, await offlineCtx());
-    const note = events.find((e) => e.title.startsWith("Version 1.9.0"));
-    assert.ok(note, "1.9.0 should be in the version history");
-    assert.match(note.title, /Week starts on Sunday/);
+    //
+    // This test used to look for the phrase on 1.9.0. It was never 1.9.0's note: it is 1.8.4's, and
+    // 1.9.0 only showed it because the old reader scanned forward into the neighbouring entry. Every
+    // capture lists 1.9.0 as "Introducing Categories…" (audit 2026-10-07). 1.8.4 is a patch release,
+    // so it is checked at the extraction layer, where patches are still present.
+    const html = await readFile(path.join(FIXTURE_DIR, "as-habitkit-06-20241008.17619ca1dced1006.json"), "utf8");
+    const v = extractVersions(html, "6443918070");
+    assert.match(v.find((x) => x.version === "1.8.4")?.notes ?? "", /ignore the "Week starts on Sunday"/);
+    assert.match(v.find((x) => x.version === "1.9.0")?.notes ?? "", /^Introducing Categories/);
   });
 
   test("no release note ends mid-word without saying so", async () => {

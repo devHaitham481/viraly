@@ -14,10 +14,7 @@ import { lookupApp } from "./sources/itunes.ts";
 import { discoverHandles } from "./handles.ts";
 import { SOURCES, missingNeeds } from "./sources/registry.ts";
 import type { AppIdentity, Coverage, CrawlResult, Event, Metric } from "./schema.ts";
-import { computeInsights, type Insights } from "./insights.ts";
-import { auditCrawl, type Violation } from "./audit.ts";
-import { attributionSummary, buildSteps, buildTimeline, type Step, type TimelineEntry } from "./impact.ts";
-import { buildBrief, type Brief } from "./brief.ts";
+import { buildReport, type Report } from "./report.ts";
 
 // 45s, not the 15s default: archive.org's CDX endpoint routinely takes 12s+ and a tighter timeout
 // silently drops the capture index — which is how the first recording run lost it.
@@ -31,27 +28,16 @@ export function workerCtx(stats: CacheStats = newStats()) {
   return cachedCtx(liveCtx({ acquire, timeoutMs: 45_000 }), stats);
 }
 
-export interface CrawlProgress extends CrawlResult {
+/** A report plus the live state of the crawl behind it. Everything derived lives in `Report`. */
+export interface CrawlProgress extends Report {
   crawl_id: string;
   pending: number;
   /** Source-runs from *other* crawls queued ahead of this one. Explains a slow start honestly. */
   queue_ahead: number;
-  /** Derived from the rows above — no extra fetching. See lib/insights.ts. */
-  insights: Insights;
-  /** Invariant violations. Empty is the expected case; anything here means the output is suspect. */
-  violations: Violation[];
   /** False when no worker has checked in recently — queued work will never be picked up. */
   worker_alive: boolean;
   /** Sources this app knows that the running worker does not — it is running older code. */
   worker_missing: string[];
-  /** Events with growth context attached. See lib/impact.ts. */
-  timeline: TimelineEntry[];
-  /** The same events grouped into steps the growth data can actually distinguish. */
-  steps: Step[];
-  /** What the timeline as a whole actually supports. */
-  attribution: string;
-  /** The written summary. Deterministic — see lib/brief.ts. */
-  brief: Brief;
 }
 
 /** Resolve identity, persist it, and queue the rest. Returns the crawl id immediately. */
@@ -64,10 +50,13 @@ export async function createCrawl(iosId: string): Promise<string> {
   // Handle discovery runs here, not as a queued source: everything on Axis B depends on it, and the
   // worker has no dependency ordering. One extra fetch buys that simplicity (lib/handles.ts).
   if (a.domain) {
-    const found = await discoverHandles(a.domain, ctx, a.founder);
+    const found = await discoverHandles(a.domain, ctx, a.developer ?? a.founder);
     a.handles = found.handles;
     // A package stated by the product's own Play badge beats one inferred from the iOS bundle id.
-    if (found.playPackage) a.play_id = found.playPackage;
+    if (found.playPackage) {
+      a.play_id = found.playPackage;
+      a.play_id_source = found.playSource;
+    }
   }
 
   // A failed lookup returns a blank identity, and upserting it would overwrite the stored row for
@@ -98,11 +87,15 @@ export async function createCrawl(iosId: string): Promise<string> {
   await sql`
     INSERT INTO targets ${sql({
       ios_id: a.ios_id, name: a.name, domain: a.domain, play_id: a.play_id,
+      play_id_source: a.play_id_source ?? null, developer: a.developer ?? null,
+      released: a.released ?? null,
       founder: a.founder, founder_source: a.founder_source, artwork: a.artwork,
       store_url: a.store_url, handles: sql.json(a.handles as Record<string, string>),
     })}
     ON CONFLICT (ios_id) DO UPDATE SET
       name = EXCLUDED.name, domain = EXCLUDED.domain, play_id = EXCLUDED.play_id,
+      play_id_source = EXCLUDED.play_id_source, developer = EXCLUDED.developer,
+      released = EXCLUDED.released,
       founder = EXCLUDED.founder, founder_source = EXCLUDED.founder_source,
       artwork = EXCLUDED.artwork, store_url = EXCLUDED.store_url,
       handles = EXCLUDED.handles`;
@@ -162,8 +155,9 @@ export async function writeResults(
 /** Everything known about a crawl right now, finished or not. */
 export async function readCrawl(crawlId: string): Promise<CrawlProgress | null> {
   const sql = db();
-  const [target] = await sql<AppIdentity[]>`
-    SELECT t.ios_id, t.name, t.domain, t.play_id, t.founder, t.founder_source, t.artwork,
+  const [target] = await sql<(AppIdentity & { crawled_on: string })[]>`
+    SELECT to_char(c.created_at, 'YYYY-MM-DD') AS crawled_on, t.ios_id, t.name, t.domain, t.play_id, t.play_id_source, t.developer,
+           to_char(t.released, 'YYYY-MM-DD') AS released, t.founder, t.founder_source, t.artwork,
            t.store_url, t.handles
     FROM crawls c JOIN targets t USING (ios_id) WHERE c.id = ${crawlId}`;
   if (!target) return null;
@@ -211,29 +205,19 @@ export async function readCrawl(crawlId: string): Promise<CrawlProgress | null> 
     url: m.url,
   })) as Metric[];
 
-  const timeline = buildTimeline(eventRows, metricRows);
-  const steps = buildSteps(eventRows, metricRows);
-  const insights = computeInsights(eventRows, metricRows);
+  const { crawled_on, ...app } = target;
+  // The queue IS the coverage report. Same rows, no second source of truth.
+  const coverage = runs.map((r) => ({
+    source: r.source,
+    status: r.status,
+    note: r.note,
+    progress: r.progress ?? null,
+    elapsed_s: r.status === "running" && r.elapsed_s !== null ? Number(r.elapsed_s) : null,
+  })) as Coverage[];
 
   return {
+    ...buildReport({ app, events: eventRows, metrics: metricRows, coverage }, { as_of: crawled_on }),
     crawl_id: crawlId,
-    app: target,
-    events: eventRows,
-    metrics: metricRows,
-    insights,
-    brief: buildBrief(target.name, eventRows, metricRows, insights, steps),
-    violations: auditCrawl(eventRows, metricRows),
-    timeline,
-    steps,
-    attribution: attributionSummary(steps),
-    // The queue IS the coverage report. Same rows, no second source of truth.
-    coverage: runs.map((r) => ({
-      source: r.source,
-      status: r.status,
-      note: r.note,
-      progress: r.progress ?? null,
-      elapsed_s: r.status === "running" && r.elapsed_s !== null ? Number(r.elapsed_s) : null,
-    })) as Coverage[],
     pending: runs.filter((r) => r.status === "queued" || r.status === "running").length,
     queue_ahead: Number(ahead),
     worker_alive: beat?.alive === true,

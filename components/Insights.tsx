@@ -88,7 +88,7 @@ export function InsightsPanel({ insights: i, name }: { insights: Insights; name:
 
   return (
     <section className="mt-12">
-      <h2 className="text-sm font-medium text-[var(--color-muted)]">Benchmarks</h2>
+      <h2 className="text-sm font-medium text-[var(--color-muted)]">The numbers</h2>
       <p className="mt-1 text-sm text-[var(--color-muted)]">
         Derived from the timeline and growth curve above — no extra sources.
       </p>
@@ -118,7 +118,7 @@ export function InsightsPanel({ insights: i, name }: { insights: Insights; name:
           />
         )}
         <Figure
-          label="Feature releases"
+          label="Feature updates"
           value={String(i.feature_releases)}
           hint={
             i.median_days_between_releases
@@ -128,7 +128,7 @@ export function InsightsPanel({ insights: i, name }: { insights: Insights; name:
         />
         {i.growth_multiple !== null && (
           <Figure
-            label="Growth acceleration"
+            label="Growth, early vs recent"
             value={`${i.growth_multiple.toFixed(1)}×`}
             hint={`${Math.round(i.growth_early!)} → ${Math.round(i.growth_recent!)} ratings/month`}
           />
@@ -154,7 +154,7 @@ export function InsightsPanel({ insights: i, name }: { insights: Insights; name:
           />
         )}
         <Figure
-          label="Repositionings"
+          label="Headline rewrites"
           value={String(i.repositionings)}
           hint="landing-page message changes"
         />

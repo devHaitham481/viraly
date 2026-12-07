@@ -4,8 +4,11 @@
     "domain": "habitkit.app",
     "ios_id": "6443918070",
     "play_id": "com.roehl.habitkit",
+    "play_id_source": "ios bundle id (guess)",
+    "developer": "Sebastian Roehl",
     "founder": "Sebastian Roehl",
     "founder_source": "itunes lookup sellerName",
+    "released": "2022-11-26",
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/63/60/14/63601478-42a0-cf67-a82e-bff1531be47c/NewAppIcon-0-0-1x_U007ephone-0-1-sRGB-85-220.png/100x100bb.jpg",
     "store_url": "https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
     "handles": {}

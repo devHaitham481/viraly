@@ -4,8 +4,11 @@
     "domain": null,
     "ios_id": "6761298880",
     "play_id": "com.devgenesis.habitkit",
+    "play_id_source": "ios bundle id (guess)",
+    "developer": "Mansoor Majeed",
     "founder": "Mansoor Majeed",
     "founder_source": "itunes lookup sellerName",
+    "released": "2026-03-30",
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f3/90/ae/f390ae2c-ef8d-a0ab-fff4-937bca53fa27/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
     "store_url": "https://apps.apple.com/us/app/habitkit-focus-habit-tracker/id6761298880",
     "handles": {}

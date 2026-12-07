@@ -109,3 +109,8 @@ ALTER TABLE targets ADD COLUMN IF NOT EXISTS store_url text;
 ALTER TABLE source_runs ADD COLUMN IF NOT EXISTS progress text;
 ALTER TABLE targets ADD COLUMN IF NOT EXISTS handles jsonb NOT NULL DEFAULT '{}'::jsonb;
 ALTER TABLE worker_heartbeat ADD COLUMN IF NOT EXISTS sources text[] NOT NULL DEFAULT '{}';
+-- Identity, 2026-10: the seller apart from the founder, where the Play package came from, and the
+-- release date that bounds what counts as this product's history.
+ALTER TABLE targets ADD COLUMN IF NOT EXISTS developer text;
+ALTER TABLE targets ADD COLUMN IF NOT EXISTS play_id_source text;
+ALTER TABLE targets ADD COLUMN IF NOT EXISTS released date;

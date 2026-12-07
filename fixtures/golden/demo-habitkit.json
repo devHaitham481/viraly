@@ -347,17 +347,6 @@
       "by": "Sebastian Roehl",
       "by_founder": true,
       "number": null,
-      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
-      "date": "2024-08-16",
-      "kind": "product_change",
-      "date_exact": true,
-      "title": "Version 1.9.0: This release fixes a bug which caused the Month view to ignore the \"Week starts on Sunday\"…"
-    },
-    {
-      "source": "appstore",
-      "by": "Sebastian Roehl",
-      "by_founder": true,
-      "number": null,
       "url": "https://web.archive.org/web/20240826175122/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
       "date": "2024-08-26",
       "kind": "product_change",
@@ -387,6 +376,17 @@
       "title": "Added plan: $29.99 lifetime"
     },
     {
+      "source": "appstore",
+      "by": "Sebastian Roehl",
+      "by_founder": true,
+      "number": null,
+      "url": "https://web.archive.org/web/20241008115019/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-09-16",
+      "kind": "product_change",
+      "date_exact": true,
+      "title": "Version 1.9.0: Introducing Categories: Elevate your habit organization with our new category feature."
+    },
+    {
       "date": "2024-10-29",
       "kind": "own_content",
       "title": "5 Habits to Boost Your 2025 Productivity · HabitKit Blog",
@@ -402,8 +402,8 @@
       "by": "Sebastian Roehl",
       "by_founder": true,
       "number": null,
-      "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
-      "date": "2024-11-01",
+      "url": "https://web.archive.org/web/20250116153240/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
+      "date": "2024-11-26",
       "kind": "product_change",
       "date_exact": true,
       "title": "Version 1.10.0: Dashboard Customization: We've added a lot of new customization options to your dashboard."
@@ -425,10 +425,10 @@
       "by_founder": true,
       "number": null,
       "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
-      "date": "2025-02-18",
+      "date": "2025-04-02",
       "kind": "product_change",
       "date_exact": true,
-      "title": "Version 1.11.0 released"
+      "title": "Version 1.11.0: Track Without Limits: Your habits are now more flexible than ever with unlimited tracking…"
     },
     {
       "source": "appstore",
@@ -436,10 +436,10 @@
       "by_founder": true,
       "number": null,
       "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
-      "date": "2025-04-16",
+      "date": "2025-04-29",
       "kind": "product_change",
       "date_exact": true,
-      "title": "Version 1.12.0 released"
+      "title": "Version 1.12.0: Emoji Support: Make your habits more personal and meaningful with our new emoji support."
     },
     {
       "source": "appstore",
@@ -447,10 +447,10 @@
       "by_founder": true,
       "number": null,
       "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
-      "date": "2025-05-05",
+      "date": "2025-06-16",
       "kind": "product_change",
       "date_exact": true,
-      "title": "Version 1.13.0 released"
+      "title": "Version 1.13.0: New Habit Detail View & Improvements: Fresh Habit Details - Redesigned habit detail view with…"
     },
     {
       "source": "appstore",
@@ -458,7 +458,7 @@
       "by_founder": true,
       "number": null,
       "url": "https://web.archive.org/web/20251005165843/https://apps.apple.com/us/app/habit-tracker-habitkit/id6443918070",
-      "date": "2025-08-05",
+      "date": "2025-08-18",
       "kind": "product_change",
       "date_exact": true,
       "title": "Version 1.14.0 released"
@@ -1126,7 +1126,7 @@
     },
     {
       "status": "ok",
-      "note": "26 captures, sampled 20, 20 rating points, 67 releases seen (15 feature releases shown), 9 captures with a legible price catalogue",
+      "note": "26 captures, sampled 20, 20 rating points, 71 releases seen (15 feature releases shown), 9 captures with a legible price catalogue",
       "source": "appstore"
     },
     {

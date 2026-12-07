@@ -4,11 +4,7 @@ import { useState } from "react";
 import type { Candidate } from "@/lib/schema";
 import type { CrawlProgress } from "@/lib/crawl";
 import { CandidateList } from "@/components/CandidateList";
-import { Timeline } from "@/components/Timeline";
-import { CoverageReport } from "@/components/CoverageReport";
-import { GrowthChart } from "@/components/GrowthChart";
-import { InsightsPanel } from "@/components/Insights";
-import { Summary } from "@/components/Summary";
+import { ReportView } from "@/components/ReportView";
 
 type Stage = "idle" | "resolving" | "choosing" | "crawling" | "done";
 
@@ -228,39 +224,7 @@ export function Crawler({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {result.pending === 0 && result.brief && (
-            <Summary brief={result.brief} name={result.app.name} />
-          )}
-
-          <section className="mt-10">
-            <h2 className="text-sm font-medium text-[var(--color-muted)]">Timeline</h2>
-            {result.pending === 0 && result.attribution && (
-              <p className="mt-1 text-sm text-[var(--color-muted)]">{result.attribution}</p>
-            )}
-            <Timeline steps={result.steps} />
-          </section>
-
-          {result.metrics.length > 0 && (
-            <section className="mt-10">
-              <h2 className="text-sm font-medium text-[var(--color-muted)]">Growth</h2>
-              <GrowthChart metrics={result.metrics} events={result.events} />
-              {result.metrics.filter((m) => m.metric === "ios_rating_count").length < 3 && (
-                <p className="mt-2 text-xs text-[var(--color-muted)]">
-                  Only a live reading so far — the dated series comes from archived App Store pages.
-                </p>
-              )}
-            </section>
-          )}
-
-          {result.pending === 0 && result.insights && (
-            <InsightsPanel insights={result.insights} name={result.app.name} />
-          )}
-
-          <CoverageReport
-            coverage={result.coverage}
-            queueAhead={result.queue_ahead}
-            violations={result.violations}
-          />
+          <ReportView report={result} complete={result.pending === 0} queueAhead={result.queue_ahead} />
         </div>
       )}
 
