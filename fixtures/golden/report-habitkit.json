@@ -13,7 +13,7 @@
     "handles": {}
   },
   "answer": {
-    "shape": "16 months in public before launch. Slow for a year, then 8× faster.",
+    "shape": "16 months in public before launch. Slow for a year, then 7.7× faster.",
     "coincided": "Ratings grew faster right after 2 of the 5 moves we could check: a blog post in Oct 2024 and a release in Nov 2024.",
     "unseen": "We could check 5 of 27 moves against growth; the rest had no snapshot close enough. 15 channels can't be seen from public data, including short videos, paid UGC creators and Meta ads. We didn't check founder's audience and Reddit this time. We only partly checked word of mouth and Product Hunt / Show HN."
   },
@@ -2949,7 +2949,7 @@
     ]
   },
   "brief": {
-    "headline": "16 months in public before launch. Slow for a year, then 8× faster.",
+    "headline": "16 months in public before launch. Slow for a year, then 7.7× faster.",
     "paragraphs": [
       "HabitKit was public for 16 months before the app came out: the domain was registered on Jul 31, 2021, and the app launched on Nov 26, 2022.",
       "At day 457 it had 184 ratings (the closest snapshot we have to its first birthday). It passed 1,000 ratings somewhere between month 28 and month 34.",

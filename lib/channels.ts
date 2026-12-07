@@ -64,6 +64,16 @@ export const FAMILIES: Record<Family, string> = {
   moves: "Product, pricing and message",
 };
 
+/** Matches the `--color-fam-*` tokens in globals.css; SVG needs the value, not the class. */
+export const FAMILY_COLORS: Record<Family, string> = {
+  content: "#2f6fdb",
+  creators: "#e0592a",
+  paid: "#17936a",
+  outreach: "#d99a14",
+  product_led: "#d24d8b",
+  moves: "#6b6857",
+};
+
 /**
  * `action` — something the product's side or the world did; it gets a step and an impact reading.
  * `outcome` — a threshold the growth series crossed. Measuring growth "around" growth is circular:

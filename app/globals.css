@@ -6,6 +6,15 @@
   --color-muted: #6b6857;
   --color-line: #e3e0d4;
   --color-accent: #b8532a;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+
+  /* One colour per channel family, so a channel is recognisable before it is read. */
+  --color-fam-content: #2f6fdb;
+  --color-fam-creators: #e0592a;
+  --color-fam-paid: #17936a;
+  --color-fam-outreach: #d99a14;
+  --color-fam-product_led: #d24d8b;
+  --color-fam-moves: #6b6857;
 }
 
 html, body { background: var(--color-paper); color: var(--color-ink); }

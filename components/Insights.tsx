@@ -1,4 +1,8 @@
 import type { Insights, Milestone, Quality } from "@/lib/insights";
+import { fmtInt, longDate, monthYear } from "@/lib/text";
+import { cadence } from "@/lib/words";
+
+const PERIOD: Record<string, string> = { week: "wk", month: "mo", year: "yr" };
 
 const fmtDays = (d: number | null) =>
   d === null ? "—" : d < 90 ? `${d} days` : `${Math.round(d / 30.44)} months`;
@@ -35,14 +39,12 @@ function milestoneText(m: Milestone | undefined): { value: string; hint?: string
  */
 function qualityHint(q: Quality): string {
   const move =
-    q.first.value === q.last.value
-      ? `flat at ${q.last.value}`
-      : `${q.first.value} → ${q.last.value}`;
+    q.first.value === q.last.value ? `stayed at ${q.last.value}` : `went from ${q.first.value} to ${q.last.value}`;
   const scale =
     q.scale_from !== null && q.scale_to !== null
-      ? ` while ratings went ${q.scale_from.toLocaleString("en-US")} → ${q.scale_to.toLocaleString("en-US")}`
+      ? ` while ratings grew from ${fmtInt(q.scale_from)} to ${fmtInt(q.scale_to)}`
       : "";
-  const dip = q.low.value < q.last.value ? `, low of ${q.low.value} in ${q.low.date.slice(0, 7)}` : "";
+  const dip = q.low.value < q.last.value ? `; lowest was ${q.low.value}, in ${monthYear(q.low.date)}` : "";
   return `${move}${scale}${dip}`;
 }
 
@@ -80,29 +82,34 @@ function Figure({
  * founder actually acts on. "33 ratings at the end of year one" answers *am I failing, or is this
  * normal?*, which a chronological list never does.
  */
-export function InsightsPanel({ insights: i, name }: { insights: Insights; name: string }) {
+/** `bare` drops the panel's own heading, for when a section title already introduces it. */
+export function InsightsPanel({ insights: i, name, bare = false }: { insights: Insights; name: string; bare?: boolean }) {
   if (!i.launch_date) return null;
 
   const m100 = i.milestones.find((m) => m.ratings === 100);
   const m1k = i.milestones.find((m) => m.ratings === 1_000);
 
   return (
-    <section className="mt-12">
-      <h2 className="text-sm font-medium text-[var(--color-muted)]">The numbers</h2>
-      <p className="mt-1 text-sm text-[var(--color-muted)]">
-        Derived from the timeline and growth curve above — no extra sources.
-      </p>
+    <section className={bare ? "" : "mt-12"}>
+      {!bare && (
+        <>
+          <h2 className="text-sm font-medium text-[var(--color-muted)]">The numbers</h2>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">
+            Derived from the timeline and growth curve above — no extra sources.
+          </p>
+        </>
+      )}
 
       <dl className="mt-4 grid grid-cols-2 gap-x-8 sm:grid-cols-3">
         {i.year_one && (
           <Figure
             // Only call it "after year 1" when the reading is actually near the anniversary.
-            label={nearAnniversary(i.year_one.day) ? "Ratings after year 1" : `Ratings at day ${i.year_one.day}`}
-            value={i.year_one.value.toLocaleString("en-US")}
+            label={nearAnniversary(i.year_one.day) ? "Ratings after a year" : `Ratings at day ${i.year_one.day}`}
+            value={fmtInt(i.year_one.value)}
             hint={
               nearAnniversary(i.year_one.day)
                 ? "the number most teardowns leave out"
-                : `nearest reading to the 1-year mark (${i.year_one.measured_on})`
+                : `our closest snapshot to its first birthday (${longDate(i.year_one.measured_on)})`
             }
             loud
           />
@@ -110,7 +117,7 @@ export function InsightsPanel({ insights: i, name }: { insights: Insights; name:
         <Figure label="To 100 ratings" {...milestoneText(m100)} />
         <Figure label="To 1,000 ratings" {...milestoneText(m1k)} />
 
-        {i.pre_launch_days !== null && (
+        {!bare && i.pre_launch_days !== null && (
           <Figure
             label="Public before launch"
             value={fmtDays(i.pre_launch_days)}
@@ -121,12 +128,10 @@ export function InsightsPanel({ insights: i, name }: { insights: Insights; name:
           label="Feature updates"
           value={String(i.feature_releases)}
           hint={
-            i.median_days_between_releases
-              ? `~1 every ${i.median_days_between_releases} days (median)`
-              : undefined
+            i.median_days_between_releases ? cadence(i.median_days_between_releases) : undefined
           }
         />
-        {i.growth_multiple !== null && (
+        {!bare && i.growth_multiple !== null && (
           <Figure
             label="Growth, early vs recent"
             value={`${i.growth_multiple.toFixed(1)}×`}
@@ -137,34 +142,30 @@ export function InsightsPanel({ insights: i, name }: { insights: Insights; name:
           <Figure
             label="First blog post"
             value={i.first_content_day !== null ? `day ${i.first_content_day}` : "—"}
-            hint={`${i.content_posts} posts total`}
+            hint={`after launch · ${i.content_posts} posts in all`}
           />
         )}
         {i.current_pricing.length > 0 && (
           <Figure
             label="Cheapest plan"
             value={i.current_pricing
-              .map((p) => `$${p.price}${p.period === "lifetime" ? "" : `/${p.period.slice(0, 2)}`}`)
+              .map((p) => `$${p.price}${p.period === "lifetime" ? " once" : `/${PERIOD[p.period] ?? p.period}`}`)
               .join(" · ")}
             hint={
               i.price_change
                 ? `${i.price_change.period} went $${i.price_change.from} → $${i.price_change.to}`
-                : "lowest tier; see the timeline for plans added since"
+                : "their cheapest plans; later ones are in the timeline"
             }
           />
         )}
         <Figure
           label="Headline rewrites"
           value={String(i.repositionings)}
-          hint="landing-page message changes"
+          hint="times they rewrote the homepage headline"
         />
         {i.quality && (
           <Figure
-            label={
-              i.quality.verdict === "held"
-                ? "Rating average (held)"
-                : `Rating average (${i.quality.verdict})`
-            }
+            label="Star rating"
             value={i.quality.last.value.toFixed(1)}
             hint={qualityHint(i.quality)}
           />
@@ -175,29 +176,13 @@ export function InsightsPanel({ insights: i, name }: { insights: Insights; name:
             // A range, not a number: Play publishes installs as `500,000+`, so the floor would
             // overstate the rate by up to 5×.
             value={`${Math.round(i.engagement.per_1k_min)}–${Math.round(i.engagement.per_1k_max)}`}
-            hint={`${i.engagement.reviews.toLocaleString("en-US")} reviews against ${i.engagement.installs} Android installs (${i.engagement.date})`}
+            hint={`${fmtInt(i.engagement.reviews)} reviews, ${i.engagement.installs} Android installs, ${monthYear(i.engagement.date)}`}
           />
         )}
       </dl>
-
-      {/* The honest reading of the numbers, stated once rather than implied. */}
-      {/* Only assert a slow first year when a reading actually near the anniversary shows one. The
-          earlier version asserted "nearly flat" from the growth multiple alone, which would have
-          said it of an app with 50,000 ratings in year one. */}
-      {i.growth_multiple !== null &&
-        i.growth_multiple > 3 &&
-        i.year_one !== null &&
-        nearAnniversary(i.year_one.day) &&
-        i.growth_early !== null &&
-        i.growth_recent !== null &&
-        i.growth_early < i.growth_recent / 3 && (
-          <p className="mt-4 rounded-lg border border-[var(--color-line)] bg-white px-4 py-3 text-sm">
-            {name} grew slowly for its first year —{" "}
-            <span className="font-medium">{i.year_one.value.toLocaleString("en-US")} ratings</span> — then
-            compounded {i.growth_multiple.toFixed(0)}×. No single event in the timeline explains
-            that, which is the usual shape: growth compounds more often than it spikes.
-          </p>
-        )}
+      {/* A box here used to add "growth compounds more often than it spikes". Nothing measures the
+          shape of growth, so that claim was removed from the summary in the 2026-10 audit; the
+          headline already says "slow for a year, then N× faster", which the readings do support. */}
     </section>
   );
 }

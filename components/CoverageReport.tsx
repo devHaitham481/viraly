@@ -1,4 +1,6 @@
 import type { Coverage } from "@/lib/schema";
+import { SOURCE_NAMES } from "@/lib/channels";
+import { capitalize } from "@/lib/text";
 import type { Violation } from "@/lib/audit";
 
 const TONE: Record<Coverage["status"], string> = {
@@ -22,6 +24,17 @@ const MEANING: Record<Coverage["status"], string> = {
   blocked: "couldn't start — something it needs wasn't found",
 };
 
+/** The status as a reader would say it; the precise meaning stays in the tooltip. */
+const LABEL: Record<Coverage["status"], string> = {
+  ok: "checked",
+  partial: "partly",
+  empty: "nothing there",
+  failed: "failed",
+  queued: "waiting",
+  running: "checking",
+  blocked: "couldn't start",
+};
+
 const PENDING = new Set<Coverage["status"]>(["queued", "running"]);
 
 export function CoverageReport({
@@ -38,7 +51,7 @@ export function CoverageReport({
   return (
     <section className="mt-10">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-sm font-medium text-[var(--color-muted)]">Coverage</h2>
+        <h3 className="text-sm font-semibold">What we checked</h3>
         {pending > 0 && (
           <span className="text-xs text-[var(--color-muted)]">
             {pending} of {coverage.length} still working
@@ -48,21 +61,21 @@ export function CoverageReport({
       </div>
 
       <p className="mt-1 text-sm text-[var(--color-muted)]">
-        What was queried, and what it returned. A gap in the timeline above means nothing unless the
-        source below says <span className="font-medium">ok</span>.
+        Every source we tried, and what came back. A quiet stretch in the timeline tells you something
+        only if the source that would have seen it says <span className="font-medium">checked</span>.
       </p>
 
       <table className="mt-3 w-full text-sm">
         <tbody className="divide-y divide-[var(--color-line)]">
           {coverage.map((c) => (
             <tr key={c.source}>
-              <td className="py-2 pr-4 align-top font-medium">{c.source}</td>
+              <td className="py-2 pr-4 align-top font-medium">{capitalize(SOURCE_NAMES[c.source] ?? c.source)}</td>
               <td className={`py-2 pr-4 align-top whitespace-nowrap ${TONE[c.status]}`}>
                 <span title={MEANING[c.status]}>
                   {c.status === "running" && (
                     <span className="mr-1.5 inline-block size-1.5 animate-pulse rounded-full bg-current align-middle" />
                   )}
-                  {c.status}
+                  {LABEL[c.status]}
                 </span>
               </td>
               <td className="py-2 align-top text-[var(--color-muted)]">

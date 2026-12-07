@@ -17,6 +17,8 @@
 import type { Event, Metric } from "./schema.ts";
 import type { Insights } from "./insights.ts";
 import { FACTOR, type Step } from "./impact.ts";
+import { cadence, growthChange } from "./words.ts";
+export { cadence, growthChange };
 import { YEAR_ONE_TOLERANCE_DAYS } from "./insights.ts";
 import { isMaintenanceRelease, PRICING } from "./channels.ts";
 import { duration, fmtInt, longDate, monthYear, plural } from "./text.ts";
@@ -44,19 +46,6 @@ const months = (days: number) => Math.round(days / 30.44);
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 
 /**
- * How a growth multiple reads, from the same threshold `lib/impact.ts` uses for a step. One rule for
- * "faster", "slower" and "about the same", so the summary can't call a halving "accelerating 0.5×".
- */
-export function growthChange(multiple: number): string {
-  if (multiple >= FACTOR) return `${multiple.toFixed(1)}× faster`;
-  if (multiple <= 1 / FACTOR) {
-    if (multiple >= 0.45) return "about half as fast";
-    if (multiple < 0.45) return "less than half as fast";
-  }
-  return "about the same pace";
-}
-
-/**
  * "snapshots are about 6 weeks apart" — the measured resolution, never a hard-coded "two months".
  *
  * Plain words throughout the report (2026-12): a *snapshot* is an archived store page carrying a
@@ -65,15 +54,6 @@ export function growthChange(multiple: number): string {
  */
 export function readingSpacing(days: number | null): string {
   return days === null ? "our snapshots are sparse" : `our snapshots are about ${duration(days)} apart`;
-}
-
-/** "roughly every 8 weeks" reads better than "a median of 57 days". */
-function cadence(medianDays: number): string {
-  if (medianDays <= 10) return "roughly weekly";
-  if (medianDays <= 24) return "roughly every two weeks";
-  if (medianDays <= 45) return "roughly monthly";
-  if (medianDays <= 75) return `roughly every ${Math.round(medianDays / 7)} weeks`;
-  return `roughly every ${months(medianDays)} months`;
 }
 
 export function buildBrief(
@@ -266,7 +246,7 @@ export function buildBrief(
     lag !== null && lag > LATE_READINGS_DAYS
       ? `Our data starts ${duration(lag)} after launch, at ${fmtInt(insights.observed_from!.value)} ratings`
       : insights.year_one && m !== null && m > 3
-        ? `Slow for a year, then ${m.toFixed(0)}× faster`
+        ? `Slow for a year, then ${m >= 10 ? m.toFixed(0) : m.toFixed(1)}× faster`
         : m !== null && (m >= FACTOR || m <= 1 / FACTOR)
           ? `Growing ${growthChange(m)} lately`
           : plural(steps.length, "move") + " on record";

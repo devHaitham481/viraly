@@ -152,7 +152,7 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="px-2.5 pb-8 pt-1 sm:px-8">
+          <div className="px-4 pb-12 pt-2 sm:px-10">
             <ReportView report={DEMO} />
           </div>
         </div>
