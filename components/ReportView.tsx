@@ -3,7 +3,9 @@ import { Answer } from "./Answer";
 import { StatStrip } from "./StatStrip";
 import { Section } from "./Section";
 import { Playbook } from "./Playbook";
-import { GrowthChart } from "./GrowthChart";
+import { GrowthStory } from "./GrowthStory";
+import { Path } from "./Path";
+import { Plays } from "./Plays";
 import { Timeline } from "./Timeline";
 import { InsightsPanel } from "./Insights";
 import { CoverageReport } from "./CoverageReport";
@@ -14,8 +16,11 @@ import { KeyFacts } from "./KeyFacts";
  * One report, laid out as a product page (`REPORT.md` §4):
  *
  *   header (icon, name, developer, links) · section tabs ·
- *   [ the numbers · the answer · growth · channels · every move · more numbers · how to read this ]
- *   [ key facts, pinned ]
+ *   the numbers · the answer beside key facts · the story (curve + channel lanes) · the path ·
+ *   channels (receipts) · what you could copy · every move · more numbers · how to read this
+ *
+ * One column, full width: the story chart needs the room, and the right-hand column is kept free
+ * for the question sidebar.
  *
  * Rendered by the report route and by a live crawl alike, so the two can't drift. While a crawl is
  * still running, the parts that summarise stay hidden: a summary of half the sources is a confident
@@ -25,7 +30,9 @@ import { KeyFacts } from "./KeyFacts";
 const TABS = [
   ["overview", "Overview"],
   ["growth", "Growth"],
+  ["path", "Path"],
   ["channels", "Channels"],
+  ["plays", "What to copy"],
   ["timeline", "Timeline"],
   ["method", "How to read this"],
 ] as const;
@@ -71,29 +78,33 @@ export function ReportView({
         </ul>
       </nav>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="mt-8">
         <div className="min-w-0">
           {complete && report.withheld.length > 0 && <Withheld report={report} />}
 
           {summarise && (
             <div id="overview" className="scroll-mt-24 space-y-5">
               <StatStrip report={report} />
-              <Answer report={report} />
+              <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+                <Answer report={report} />
+                <KeyFacts report={report} />
+              </div>
             </div>
           )}
 
-          {report.metrics.length > 0 && (
+          {report.events.length > 0 && (
             <Section
               id="growth"
-              title="Growth, and what came before it"
-              lead="The numbered points are the moments worth a look: the launch, every move followed by a change in growth, the first price change and headline rewrites."
+              title="The story on one line"
+              lead={<>The curve is App Store ratings, a dot for every snapshot. Each lane below it is one kind of channel, with every move they made there. A green chip means growth rose right after it &mdash; timing, not proof.</>}
             >
-              <GrowthChart
-                metrics={report.metrics}
-                events={report.events}
-                moments={summarise ? report.moments : []}
-                basis={report.basis}
-              />
+              <GrowthStory report={summarise ? report : { ...report, moments: [] }} />
+            </Section>
+          )}
+
+          {summarise && (
+            <Section id="path" title="From stranger to paying user" lead="Each step a new user takes, and what public data shows of it. A step we can't see is marked, not guessed.">
+              <Path report={report} />
             </Section>
           )}
 
@@ -101,9 +112,15 @@ export function ReportView({
             <Section
               id="channels"
               title="What they did, channel by channel"
-              lead={<>Each card is a channel they used, with one real example. &ldquo;Growth rose&rdquo; means new ratings came in faster right after a move than before it.</>}
+              lead={<>The real pages behind every move, each with where we found it and when. &ldquo;Growth rose&rdquo; means new ratings came in faster right after a move than before it.</>}
             >
               <Playbook report={report} />
+            </Section>
+          )}
+
+          {summarise && (
+            <Section id="plays" title="What you could copy" lead={`The channels ${report.app.name} worked, strongest evidence first — what they did, and how you could try it.`}>
+              <Plays report={report} />
             </Section>
           )}
 
@@ -164,13 +181,6 @@ export function ReportView({
           </Section>
         </div>
 
-        {summarise && (
-          <div className="hidden lg:block">
-            <div className="sticky top-16">
-              <KeyFacts report={report} />
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

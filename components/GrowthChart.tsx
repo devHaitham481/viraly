@@ -4,6 +4,7 @@ import { roleOf } from "@/lib/channels";
 import { displayTitle } from "@/lib/display";
 import { fmtInt, longDate, monthYear } from "@/lib/text";
 import { VERDICT, rate } from "./Timeline";
+import { compact, niceStep, tangents } from "@/lib/curve";
 
 /**
  * The growth curve, with the moments worth reading marked on it.
@@ -19,39 +20,6 @@ import { VERDICT, rate } from "./Timeline";
 const W = 760;
 const H = 280;
 const PAD = { top: 16, right: 12, bottom: 28, left: 44 };
-
-/** A round step for the value axis: 1, 2 or 5 × a power of ten, about four gridlines tall. */
-function niceStep(max: number): number {
-  const raw = max / 4;
-  const p = 10 ** Math.floor(Math.log10(raw));
-  return [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw) ?? raw;
-}
-
-const compact = (v: number) =>
-  v >= 1_000_000 ? `${+(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `${+(v / 1_000).toFixed(1)}k` : String(v);
-
-/** Fritsch–Carlson tangents: monotone between points, so the curve never overshoots a reading. */
-function tangents(xs: number[], ys: number[]): number[] {
-  const n = xs.length;
-  const d = xs.slice(1).map((x, i) => (ys[i + 1] - ys[i]) / Math.max(1e-9, x - xs[i]));
-  const m = xs.map((_, i) => (i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2));
-  for (let i = 0; i < n - 1; i++) {
-    if (d[i] === 0) {
-      m[i] = 0;
-      m[i + 1] = 0;
-      continue;
-    }
-    const a = m[i] / d[i];
-    const b = m[i + 1] / d[i];
-    const s = a * a + b * b;
-    if (s > 9) {
-      const t = 3 / Math.sqrt(s);
-      m[i] = t * a * d[i];
-      m[i + 1] = t * b * d[i];
-    }
-  }
-  return m;
-}
 
 export function GrowthChart({
   metrics,

@@ -175,7 +175,7 @@ export const UBIQUITOUS = 0.6;
 export const LATE_READINGS_DAYS = 365;
 
 /** Words that claim cause. The report's strongest permitted verb is "coincided". */
-const CAUSAL = /\b(caused|drove|driven by|led to|resulted in|because of|thanks to|worked|failed)\b/i;
+export const CAUSAL = /\b(caused|drove|driven by|led to|resulted in|because of|thanks to|worked|failed)\b/i;
 
 export function auditReport(f: ReportFacts): Violation[] {
   const v: Violation[] = [];
