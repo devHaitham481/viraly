@@ -130,6 +130,10 @@ not a rewrite.
   domain reports that the team deleted their entire website.
 - **A recorded 404 is a fixture too.** `manifest.json` entries carry `file: null` + `status`, and
   `replayCtx` replays the refusal, so "this page is gone" is testable offline.
+- **A social handle is not an identity.** `@getcalai` was held by three different TikTok accounts
+  across ten archived captures, all named "Cal AI" — read by handle, its followers "fell" from 3,221
+  to 6. Lock to the numeric account id (`lib/sources/tiktok.ts`), and treat a login wall as
+  unreadable, never as zero. Seven of those ten captures were walls or empty stubs.
 - `npm run record` is incremental — it skips URLs already in the manifest. Use `--force` to redo all,
   and think twice: that is 24 archive.org fetches. Enumeration is cache-first: the six indexes it
   reads to decide what to sample come off disk when already recorded, so adding one fixture no

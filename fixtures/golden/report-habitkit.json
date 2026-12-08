@@ -15,7 +15,7 @@
   "answer": {
     "shape": "16 months in public before launch. Slow for a year, then 7.7× faster.",
     "coincided": "Ratings grew faster right after 2 of the 5 moves we could check: a blog post in Oct 2024 and a release in Nov 2024.",
-    "unseen": "We could check 5 of 27 moves against growth; the rest had no snapshot close enough. 15 channels can't be seen from public data, including short videos, paid UGC creators and Meta ads. We didn't check founder's audience and Reddit this time. We only partly checked word of mouth and Product Hunt / Show HN."
+    "unseen": "We could check 5 of 27 moves against growth; the rest had no snapshot close enough. 14 channels can't be seen from public data, including paid UGC creators and Meta ads. We didn't check short videos, founder's audience and Reddit this time. We only partly checked word of mouth and Product Hunt / Show HN."
   },
   "playbook": [
     {
@@ -272,7 +272,12 @@
       "shared": 0,
       "presence": 0,
       "looked": "no",
-      "unseen": [],
+      "unseen": [
+        {
+          "source": "tiktok",
+          "why": "blocked: missing tiktok handle"
+        }
+      ],
       "group": "not_looked"
     },
     {
@@ -3015,6 +3020,11 @@
       "status": "ok",
       "note": "1 hits for habitkit.app",
       "source": "hackernews"
+    },
+    {
+      "source": "tiktok",
+      "status": "blocked",
+      "note": "missing tiktok handle"
     }
   ],
   "violations": [],

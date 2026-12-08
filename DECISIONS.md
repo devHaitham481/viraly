@@ -14,6 +14,20 @@ Format: question · assumption taken · what changes if the answer differs · wh
 - **If different:** changes how v1 words its output, not what it collects.
 - **Status:** unanswered, non-blocking.
 
+### D8 — TikTok, Reels and Reddit through a "free social API" (Monid), or not?
+- **Assumption taken:** not. Monid (monid.ai, reviewed 2026-12-08) resells third-party scrapers —
+  litescrape says "every call scrapes the source live"; tikhub's TikTok list includes request-signing
+  endpoints that look like a reverse-engineered client. Its terms make us comply with per-provider
+  terms that are not published anywhere (`/legal` is a 404), limit storing results to what those
+  unpublished terms allow, and make us indemnify Monid. Sample data is rounded ("12M") with relative
+  dates ("9d ago"); history depth is not stated.
+- **Instead:** TikTok from archived profile pages (`lib/sources/tiktok.ts`, locked to one account id —
+  `@getcalai` belonged to three); YouTube via the official Data API (needs a key); Reddit via its
+  official API (needs a registered app, and an answer on commercial use).
+- **If different:** a production source would need those provider terms in writing first, and a
+  §7.2 review row per platform.
+- **Status:** recommendation taken 2026-12-08; open for the user to overrule.
+
 ---
 
 ## Answered

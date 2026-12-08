@@ -39,7 +39,7 @@ export function KeyFacts({ report }: { report: Report }) {
       </dl>
       {blind > 0 && (
         <p className="mt-3 rounded-lg bg-[var(--color-paper)] p-3 text-xs leading-relaxed text-[var(--color-muted)]">
-          {blind} channels — short videos, paid creators, ads and more — can&rsquo;t be seen from public
+          {blind} channels — paid creators, influencer deals, ads and more — can&rsquo;t be seen from public
           data.{" "}
           <a href="#method" className="font-medium text-[var(--color-ink)] underline-offset-2 hover:underline">
             What that means

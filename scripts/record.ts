@@ -21,6 +21,7 @@ import { playCaptureUrl, playCdxUrl, playUrl } from "../lib/sources/playstore.ts
 import { episodeSearchUrl } from "../lib/sources/podcast.ts";
 import { rdapUrl } from "../lib/sources/rdap.ts";
 import { firstSeenPaths, livePageUrl, retirementCandidates, structureCdxUrl } from "../lib/sources/structure.ts";
+import { tiktokCaptureUrl, tiktokCdxUrl } from "../lib/sources/tiktok.ts";
 
 /** Every URL the eval suite is allowed to see. Add a case here before writing a test for it. */
 const TARGETS: { label: string; url: string }[] = [
@@ -92,6 +93,18 @@ async function retireTargets(ctx: { fetchText(u: string): Promise<string> }, dom
   }));
 }
 
+/**
+ * Archived TikTok profiles. @getcalai is the case that taught the account-id lock: three different
+ * accounts held the handle across its captures. @duolingo is the well-archived control.
+ */
+async function tiktokTargets(ctx: { fetchText(u: string): Promise<string> }, handle: string) {
+  const rows = (JSON.parse(await ctx.fetchText(tiktokCdxUrl(handle))) as string[][]).slice(1);
+  return sampleEvenly(rows, 12).map(([ts, original], i) => ({
+    label: `tt-${handle}-${String(i).padStart(2, "0")}-${ts.slice(0, 8)}`,
+    url: tiktokCaptureUrl(ts, original),
+  }));
+}
+
 /** Archived App Store listings, for the growth curve. Same shape as waybackTargets. */
 async function storeTargets(ctx: { fetchText(u: string): Promise<string> }, storeUrl: string) {
   const rows = (JSON.parse(await ctx.fetchText(storeCdxUrl(storeUrl))) as string[][]).slice(1);
@@ -150,6 +163,12 @@ async function main() {
     ...(await blogTargets(index, "habitkit.app")),
     ...(await playTargets(index, "com.roehl.habitkit")),
     ...(await retireTargets(index, "habitkit.app")),
+    { label: "site-calai", url: "https://calai.app/" },
+    { label: "tt-cdx-getcalai", url: tiktokCdxUrl("getcalai") },
+    ...(await tiktokTargets(index, "getcalai")),
+    { label: "tt-cdx-nothing", url: tiktokCdxUrl("zzqxwvnothinghere") },
+    // One rich capture: the 2022 page format lists videos with dates and view counts.
+    { label: "tt-duolingo-20220119", url: tiktokCaptureUrl("20220119142307", "https://www.tiktok.com/@duolingo") },
   ];
 
   for (const { label, url } of targets) {

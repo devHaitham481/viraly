@@ -30,6 +30,7 @@ const RULES: Rule[] = [
   { key: "youtube", host: /^(?:www\.)?youtube\.com$/i, reject: /^(?:watch|embed|results|feed)$/i },
   { key: "linkedin", host: /^(?:www\.)?linkedin\.com$/i, reject: /^(?:feed|shareArticle|sharing)$/i },
   { key: "instagram", host: /^(?:www\.)?instagram\.com$/i, reject: /^(?:p|reel|explore)$/i },
+  { key: "tiktok", host: /^(?:www\.|m\.)?tiktok\.com$/i },
 ];
 
 /**
@@ -65,6 +66,9 @@ export function handleFromUrl(raw: string): { key: keyof Handles; value: string 
       : parts[0] === "channel" || parts[0] === "c" || parts[0] === "user"
         ? parts[1]
         : undefined;
+  } else if (rule.key === "tiktok") {
+    // Only /@handle is an account; /discover, /tag, /music and /video are not.
+    value = parts[0]?.startsWith("@") ? parts[0] : undefined;
   } else if (rule.key === "linkedin") {
     const i = parts.findIndex((p) => p === "in" || p === "company");
     value = i >= 0 ? parts[i + 1] : undefined;

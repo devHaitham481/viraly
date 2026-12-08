@@ -16,6 +16,7 @@ import { playstore } from "./playstore.ts";
 import { podcast } from "./podcast.ts";
 import { rdap } from "./rdap.ts";
 import { structure } from "./structure.ts";
+import { tiktok } from "./tiktok.ts";
 
 export interface SourceResult {
   events: Event[];
@@ -44,7 +45,7 @@ export interface Source {
  * Queued sources. iTunes is deliberately absent: it is the *resolver*, runs synchronously at crawl
  * creation, and its events come free with the identity lookup.
  */
-export const SOURCES: Source[] = [rdap, wayback, structure, appstore, playstore, blog, podcast, github, hackernews];
+export const SOURCES: Source[] = [rdap, wayback, structure, appstore, playstore, blog, podcast, github, hackernews, tiktok];
 
 export function sourceById(id: string): Source | undefined {
   return SOURCES.find((s) => s.id === id);

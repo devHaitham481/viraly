@@ -50,8 +50,10 @@ describe("the HabitKit report", () => {
     assert.doesNotMatch(answer.coincided, /reading intervals/);
     // Channels nothing public can show are counted once, naming the ones founders credit most;
     // channels we could see but didn't this time are named in full.
-    assert.match(answer.unseen, /\d+ channels can't be seen from public data, including short videos, paid UGC creators and Meta ads\./);
-    assert.match(answer.unseen, /We didn't check founder's audience and Reddit this time\./);
+    // Short videos left the "can't be seen" list when the TikTok source arrived (2026-12-08): they
+    // are checkable now, so for an app whose site links no TikTok account they are "didn't check".
+    assert.match(answer.unseen, /14 channels can't be seen from public data, including paid UGC creators and Meta ads\./);
+    assert.match(answer.unseen, /We didn't check short videos, founder's audience and Reddit this time\./);
   });
 
   test("never states a cause", () => {

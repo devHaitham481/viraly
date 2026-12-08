@@ -120,7 +120,8 @@ export const CHANNELS: Record<Channel, ChannelInfo> = {
   free_tools: { label: "Free tools", family: "content", sources: [], blind: "not detected yet" },
   app_store_seo: { label: "App Store SEO", family: "content", sources: ["appstore", "itunes", "playstore"], one: "a store-listing change" },
   youtube: { label: "YouTube", family: "content", sources: [], blind: "needs a YouTube API key" },
-  short_videos: { label: "Short videos", family: "content", sources: [], blind: "TikTok and Reels have no public history we can use" },
+  // TikTok via archived profile pages (lib/sources/tiktok.ts); Reels and Shorts are still unseen.
+  short_videos: { label: "Short videos", family: "content", sources: ["tiktok"] },
   ai_answers: { label: "ChatGPT answers", family: "content", sources: [], blind: "no public record" },
 
   founder_audience: { label: "Founder's audience", family: "creators", sources: ["github"], blind: "X needs a logged-in browser" },
@@ -173,6 +174,7 @@ export function channelOf(e: Event): Channel {
     case "aso":
       return "app_store_seo";
     case "own_content":
+      if (e.source === "tiktok") return "short_videos";
       if (e.source === "github") return "founder_audience";
       if (PRESS_KIT.test(e.title)) return "press";
       if (AFFILIATE.test(e.title)) return "affiliates";
@@ -231,6 +233,7 @@ export const SOURCE_NAMES: Partial<Record<SourceId, string>> = {
   github: "GitHub",
   producthunt: "Product Hunt",
   reddit: "Reddit",
+  tiktok: "archived TikTok profile",
 };
 
 /**

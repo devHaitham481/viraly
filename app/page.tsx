@@ -31,6 +31,7 @@ const SOURCES: { id: SourceId; label: string; what: string }[] = [
   { id: "podcast", label: "Podcasts", what: "Guest appearances, filtered to real mentions rather than name collisions." },
   { id: "github", label: "GitHub", what: "The founder's public repos, once a handle resolves." },
   { id: "hackernews", label: "Hacker News", what: "Domain-anchored, not name-anchored: “habitkit” returns 12,135 hits, the domain returns 1." },
+  { id: "tiktok", label: "TikTok", what: "The account their site links to, from archived profile pages — locked to one account, because a handle can change hands." },
 ];
 
 const DELIVERS = [

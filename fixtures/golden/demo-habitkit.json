@@ -1153,6 +1153,11 @@
       "status": "ok",
       "note": "1 hits for habitkit.app",
       "source": "hackernews"
+    },
+    {
+      "source": "tiktok",
+      "status": "blocked",
+      "note": "missing tiktok handle"
     }
   ]
 }

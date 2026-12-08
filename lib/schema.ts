@@ -32,7 +32,8 @@ export type SourceId =
   | "blog"
   | "github"
   | "rdap"
-  | "structure";
+  | "structure"
+  | "tiktok";
 
 /**
  * Accounts belonging to the product or its founder.
@@ -47,6 +48,7 @@ export interface Handles {
   youtube?: string;
   linkedin?: string;
   instagram?: string;
+  tiktok?: string;
   mastodon?: string;
 }
 

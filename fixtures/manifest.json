@@ -658,5 +658,103 @@
     "recorded_at": "2026-09-23T22:18:48.179Z",
     "status": 200,
     "bytes": 65611
+  },
+  "641d6f6e0d518efa": {
+    "url": "https://calai.app/",
+    "file": "site-calai.641d6f6e0d518efa.json",
+    "recorded_at": "2026-12-08T09:59:05.397Z",
+    "status": 200,
+    "bytes": 127705
+  },
+  "c450e605fff5d618": {
+    "url": "http://web.archive.org/cdx/search/cdx?url=tiktok.com%2F%40getcalai&output=json&filter=statuscode:200&collapse=timestamp:6&fl=timestamp,original&limit=500",
+    "file": "tt-cdx-getcalai.c450e605fff5d618.json",
+    "recorded_at": "2026-12-08T09:59:06.339Z",
+    "status": 200,
+    "bytes": 577
+  },
+  "4c4d970fc9b782be": {
+    "url": "http://web.archive.org/web/20240919203705id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-00-20240919.4c4d970fc9b782be.json",
+    "recorded_at": "2026-12-08T09:59:09.384Z",
+    "status": 200,
+    "bytes": 218095
+  },
+  "0c37eca5c79dbb18": {
+    "url": "http://web.archive.org/web/20250620024137id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-01-20250620.0c37eca5c79dbb18.json",
+    "recorded_at": "2026-12-08T09:59:12.720Z",
+    "status": 200,
+    "bytes": 246737
+  },
+  "daa5e9e29e24a70d": {
+    "url": "http://web.archive.org/web/20251223063703id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-02-20251223.daa5e9e29e24a70d.json",
+    "recorded_at": "2026-12-08T09:59:15.848Z",
+    "status": 200,
+    "bytes": 306892
+  },
+  "b06aa6a092a4d7cd": {
+    "url": "http://web.archive.org/web/20260219113158id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-03-20260219.b06aa6a092a4d7cd.json",
+    "recorded_at": "2026-12-08T09:59:19.019Z",
+    "status": 200,
+    "bytes": 309614
+  },
+  "c592f3d8def9a39c": {
+    "url": "http://web.archive.org/web/20260311185049id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-04-20260311.c592f3d8def9a39c.json",
+    "recorded_at": "2026-12-08T09:59:21.904Z",
+    "status": 200,
+    "bytes": 303814
+  },
+  "4121bdf3fc08586e": {
+    "url": "http://web.archive.org/web/20260416051015id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-05-20260416.4121bdf3fc08586e.json",
+    "recorded_at": "2026-12-08T09:59:26.015Z",
+    "status": 200,
+    "bytes": 310871
+  },
+  "0f34382413cdef59": {
+    "url": "http://web.archive.org/web/20260720173234id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-06-20260720.0f34382413cdef59.json",
+    "recorded_at": "2026-12-08T09:59:28.903Z",
+    "status": 200,
+    "bytes": 1462
+  },
+  "271405bba024ddd6": {
+    "url": "http://web.archive.org/web/20260823141409id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-07-20260823.271405bba024ddd6.json",
+    "recorded_at": "2026-12-08T09:59:31.430Z",
+    "status": 200,
+    "bytes": 1462
+  },
+  "2b63a67bf7fc96a6": {
+    "url": "http://web.archive.org/web/20261003165248id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-08-20261003.2b63a67bf7fc96a6.json",
+    "recorded_at": "2026-12-08T09:59:34.345Z",
+    "status": 200,
+    "bytes": 415879
+  },
+  "c62282a71f8cd58d": {
+    "url": "http://web.archive.org/web/20261114171738id_/https://www.tiktok.com/@getcalai",
+    "file": "tt-getcalai-09-20261114.c62282a71f8cd58d.json",
+    "recorded_at": "2026-12-08T09:59:39.486Z",
+    "status": 200,
+    "bytes": 1462
+  },
+  "91ec7f3c24c29b89": {
+    "url": "http://web.archive.org/cdx/search/cdx?url=tiktok.com%2F%40zzqxwvnothinghere&output=json&filter=statuscode:200&collapse=timestamp:6&fl=timestamp,original&limit=500",
+    "file": "tt-cdx-nothing.91ec7f3c24c29b89.json",
+    "recorded_at": "2026-12-08T09:59:41.943Z",
+    "status": 200,
+    "bytes": 3
+  },
+  "e08a5e26b439df11": {
+    "url": "http://web.archive.org/web/20220119142307id_/https://www.tiktok.com/@duolingo",
+    "file": "tt-duolingo-20220119.e08a5e26b439df11.json",
+    "recorded_at": "2026-12-08T09:59:45.201Z",
+    "status": 200,
+    "bytes": 644763
   }
 }
